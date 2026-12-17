@@ -959,7 +959,7 @@ const PK=[],HOLA=[],HDEF=['h1','h2','h3','h4','h5','h6','h7','h8'],isH=k=>/^h\d+
 const PD=[['bhxh','EE Social Ins Contri (BHXH 8%)'],['bhyt','EE Health Ins Contri (BHYT 1.5%)'],['bhtn','EE Unemployment Ins Con (BHTN 1%)'],['union','EE Union Fee'],['tax','Monthly Tax']];
 const PSH={gross:'Gross Salary',meal:'Meal',mobile:'Mobile',ot:'Overtime',h1:'Solar NY',h2:'Lunar NY',h3:'Hung King',h4:'Liberation',h5:'Labor Day',h6:'Nat. Day',h7:'Culture Day',h8:'War Invalids',oth:'Other Allow.',aip:'AIP',m13:'13th Month',svc:'Service Award',bhxh:'Social Ins',bhyt:'Health Ins',bhtn:'Unemp. Ins',union:'Union Fee',tax:'Tax'};
 const pml=ym=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+ym.slice(5)-1]+' '+ym.slice(0,4);
-const PRDEF=()=>[{k:'gross',f:'m',mo:1,a:26e6,g:1},{k:'meal',f:'y',mo:12,a:16.8e6,g:0},{k:'mobile',f:'m',mo:1,a:5e5,g:0},{k:'ot',f:'m',mo:1,a:5539773,g:0},{k:'h1',f:'y',mo:1,a:3e6,g:0},{k:'h2',f:'y',mo:2,a:0,g:0},{k:'h3',f:'y',mo:4,a:5e5,g:0},{k:'h4',f:'y',mo:4,a:5e5,g:0},{k:'h5',f:'y',mo:4,a:5e5,g:0},{k:'h6',f:'y',mo:9,a:3e6,g:0},{k:'h7',f:'y',mo:11,a:3e6,g:0},{k:'h8',f:'y',mo:7,a:0,g:0},{k:'h9',f:'y',mo:1,a:0,g:0},{k:'h10',f:'y',mo:1,a:0,g:0},{k:'h11',f:'y',mo:1,a:0,g:0},{k:'h12',f:'y',mo:1,a:0,g:0},{k:'oth',f:'y',mo:12,a:0,g:0},{k:'aip',f:'y',mo:3,a:78e6,g:1},{k:'m13',f:'y',mo:12,a:26e6,g:1},{k:'svc',f:'y',mo:1,a:0,g:0}];
+const PRDEF=()=>[{k:'gross',f:'m',mo:1,a:0,g:1},{k:'meal',f:'y',mo:12,a:0,g:0},{k:'mobile',f:'m',mo:1,a:0,g:0},{k:'ot',f:'m',mo:1,a:0,g:0},{k:'h1',f:'y',mo:1,a:0,g:0},{k:'h2',f:'y',mo:2,a:0,g:0},{k:'h3',f:'y',mo:4,a:0,g:0},{k:'h4',f:'y',mo:4,a:0,g:0},{k:'h5',f:'y',mo:4,a:0,g:0},{k:'h6',f:'y',mo:9,a:0,g:0},{k:'h7',f:'y',mo:11,a:0,g:0},{k:'h8',f:'y',mo:7,a:0,g:0},{k:'h9',f:'y',mo:1,a:0,g:0},{k:'h10',f:'y',mo:1,a:0,g:0},{k:'h11',f:'y',mo:1,a:0,g:0},{k:'h12',f:'y',mo:1,a:0,g:0},{k:'oth',f:'y',mo:12,a:0,g:0},{k:'aip',f:'y',mo:3,a:0,g:1},{k:'m13',f:'y',mo:12,a:0,g:1},{k:'svc',f:'y',mo:1,a:0,g:0}];
 const TXDEF=()=>[[10e6,5],[30e6,10],[60e6,20],[100e6,30],[null,35]];
 const PSHB={...PSH};
 const payHas1=k=>{const P=S.pay||{};return['act','bud'].some(t=>Object.values(P[t]||{}).some(o=>o&&+o[k]>0))};
@@ -972,7 +972,7 @@ const payBudO=ym=>(S.pay&&S.pay.bud&&S.pay.bud[ym])||null;
 const payBud=ym=>payBudO(ym)||payRaw(ym);
 const payTI=(o,p)=>{const bh=(+o.bhxh||0)+(+o.bhyt||0)+(+o.bhtn||0)+(+o.union||0);return Math.max(0,PK.reduce((t,[k])=>t+(+o[k]||0),0)-bh-(+o.mobile||0)-(+p.ded||0)-(+p.dep||0)*(+p.depa||0))};
 const payTaxF=(ti,p)=>{if(p.tm==='flat')return ti*p.taxr/100;let t=0,lo=0;for(const [up,rt] of p.br){const hi=up==null||up===''?Infinity:+up;if(ti>lo)t+=(Math.min(ti,hi)-lo)*rt/100;lo=hi;if(ti<=hi)break}return t};
-const payCalc=(o,p)=>{const r={bhxh:o.gross*p.bh[0]/100,bhyt:o.gross*p.bh[1]/100,bhtn:o.gross*p.bh[2]/100,union:p.un},tg=PK.reduce((s,[k])=>s+(+o[k]||0),0),bh=r.bhxh+r.bhyt+r.bhtn+r.union;r.tax=payTaxF(payTI({...o,...r},p),p);return r};
+const payCalc=(o,p)=>{const r={bhxh:o.gross*p.bh[0]/100,bhyt:o.gross*p.bh[1]/100,bhtn:o.gross*p.bh[2]/100,union:o.gross>0?p.un:0},tg=PK.reduce((s,[k])=>s+(+o[k]||0),0),bh=r.bhxh+r.bhyt+r.bhtn+r.union;r.tax=payTaxF(payTI({...o,...r},p),p);return r};
 const payGrossY=(y,p0)=>{const p=p0||payP(),pr0=S.plan&&S.plan.raise!=null?+S.plan.raise:6;let v=+((p.pr.find(x=>x.k==='gross')||{}).a)||0;for(let yy=p.by+1;yy<=y;yy++){const e=p.sal&&+p.sal[yy];const q=p.ry&&p.ry[yy]!=null&&p.ry[yy]!==''?+p.ry[yy]:(p.rs!=null&&p.rs!==''?+p.rs:pr0);const hq=p.ry&&p.ry[yy]!=null&&p.ry[yy]!=='',stp=p.rm==='v'&&p.rv!=null&&p.rv!==''&&!hq;v=e>0?e:(stp?v+(+p.rv):v*(1+q/100))}return v};
 const payRaw=ym=>{const p=payP(),y=+ym.slice(0,4),mn=+ym.slice(5),o={},g0=+((p.pr.find(x=>x.k==='gross')||{}).a)||0,fr=g0>0?payGrossY(y,p)/g0:1;
  p.pr.forEach(x=>o[x.k]=(x.f==='m'||+x.mo===mn)?(+x.a||0)*(x.g?fr:1):0);
@@ -1286,7 +1286,7 @@ async function annCsv(){const D0=annData(),D=annAll?D0:D0.slice(-6),h=['Chi tieu
 function proj(){return`<div style="display:grid;gap:0">${projCard()}${annCard()}</div>`}
 const pj=()=>sRes();
 /* ===== Retirement planner ===== */
-const RDEF=()=>{const c=cfg();return{age:35,ret:60,life:90,exp:c.expense||15e6,inf:c.inflation||4,r1:7,r2:5,add:0,assets:null,bhsal:0,bhyrs:20}};
+const RDEF=()=>{const c=cfg();return{age:35,ret:60,life:90,exp:c.expense||0,inf:c.inflation||4,r1:7,r2:5,add:0,assets:null,bhsal:0,bhyrs:0}};
 const rPen=r=>r.bhsal>0&&r.bhyrs>=15?r.bhsal*Math.min(75,45+2*(r.bhyrs-15))/100:0,rE=r=>Math.max(0,r.exp-rPen(r));
 const rget=()=>({...RDEF(),...(S.retire||{})});
 const rfmt=v=>v>=1e9?(v/1e9).toFixed(2)+' tỷ':Math.round(v/1e6).toLocaleString('vi-VN')+' tr';
