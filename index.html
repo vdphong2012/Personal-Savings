@@ -110,7 +110,6 @@ dialog{max-height:90vh;overflow:auto;width:min(460px,94vw)}
 .bar i{flex:1;background:var(--pr);border-radius:4px 4px 0 0;min-height:2px}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .err{color:var(--rd);font-size:var(--fs-md);margin-top:6px}
-@media(max-width:700px){.a-mc{grid-template-columns:1fr 1fr}}
 .bell{position:relative;border-radius:var(--r-p);border-color:transparent;background:transparent;padding:6px 10px}
 .bn{position:absolute;top:-3px;right:-3px;color:#fff;border-radius:var(--r-p);padding:1px 5px;font-weight:700}
 .ti{cursor:help;color:var(--mu);font-size:.9em;margin-left:2px}
@@ -272,15 +271,15 @@ dialog::backdrop{background:rgba(8,12,20,.6)}
 ::selection{background:color-mix(in srgb,var(--pr) 35%,transparent)}
 .a-g2{justify-content:flex-start!important;overflow:hidden}
 .a-g2 .v{margin-top:2px}
-@media(min-width:1280px){.a-g1{grid-column:5/7!important}
+@media(min-width:1280px){
 .a-g2{grid-column:7/10!important}}
-@media(min-width:1280px){.dash1>.a-mc{grid-template-columns:1fr!important;grid-template-rows:repeat(3,1fr)!important}
+@media(min-width:1280px){
 .dash1>.a-g2{grid-column:9/13!important}}
 @keyframes hal{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.75;transform:scale(1.1)}}
 @keyframes rng{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.12)}}.ring{transform-box:fill-box;transform-origin:center;pointer-events:none}
 .ring{fill:none;stroke:var(--gc);stroke-width:2;animation:rng var(--gd) ease-out infinite}
 .ring.r2{animation-delay:calc(var(--gd)/-2)}
-@media(prefers-reduced-motion:reduce){.halo,.ring{animation:none}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}
 .ring{opacity:.5}}
 table.ann{width:auto;min-width:100%}
 table.ann th,table.ann td{min-width:128px}
@@ -545,18 +544,11 @@ body.dk #dockZ::after{opacity:0}
 .a-fin .fr b.neg{color:var(--rd)}
 .a-kpi{gap:4px;justify-content:flex-start!important;padding:10px 12px!important}
 .a-kpi .kbt{padding:0 6px;min-height:0;height:24px;width:24px;font-size:var(--fs-md);border-radius:var(--r-s);background:transparent;border:1px solid var(--bd);color:var(--mu);box-shadow:none;flex:none}
-.a-kpi .kmain{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .a-kpi .kp{font-size:clamp(20px,2vw,30px);font-weight:800;line-height:1}
 .a-kpi .ks{font-size:var(--fs-xs);font-weight:700;padding:3px 9px;border-radius:var(--r-p);white-space:nowrap}
 .a-kpi .ks.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
 .a-kpi .ks.am{color:var(--am);background:color-mix(in srgb,var(--am) 16%,transparent)}
 .a-kpi .ks.rd{color:var(--rd);background:color-mix(in srgb,var(--rd) 16%,transparent)}
-.a-kpi .kbar{position:relative;height:8px;border-radius:var(--r-p);background:var(--card2);border:1px solid var(--bd);margin:2px 0 4px}
-.a-kpi .kbar i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-p);background:var(--pr);transition:width .9s cubic-bezier(.22,1,.36,1)}
-.a-kpi .kbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--am);text-decoration:none;border-radius:2px}
-.a-kpi svg.kch{width:100%;flex:1;min-height:0;display:block}
-.a-kpi .kft{color:var(--mu);font-size:var(--fs-xs);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.a-kpi .kemp{flex:1;display:grid;place-items:center}
 
 
 /* ===== SEAMLESS DASHBOARD: one continuous surface, hairline dividers ===== */
@@ -569,7 +561,7 @@ body.dk #dockZ::after{opacity:0}
 .dash1 .a-sum .gc>small:first-child{text-align:center}.dash1 .a-sum .gc .gbox{min-height:0;align-self:stretch;padding:0 2px}.dash1 .a-sum .gc{justify-content:flex-start}
 .dash1 .a-sum .gc .gbox svg{width:100%!important;max-width:none!important;height:100%!important;max-height:none!important}
 @media(min-width:1280px) and (min-height:720px){
-.dash1{height:auto!important;grid-template-rows:calc(var(--dh)*.30) calc(var(--dh)*.37) calc(var(--dh)*.34) auto auto!important}
+.dash1{height:auto!important;grid-template-rows:calc(var(--dh)*.30) calc(var(--dh)*.37) auto calc(var(--dh)*.34) auto!important}
 body.compact .dash1{grid-template-rows:calc(var(--dh)*.32) calc(var(--dh)*.68) auto auto!important}}
 @media(max-width:1279px),(max-height:719px){
 .dash1>.a-sum{height:auto!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;grid-template-rows:none!important}
@@ -580,7 +572,6 @@ body.compact .dash1{grid-template-rows:calc(var(--dh)*.32) calc(var(--dh)*.68) a
 @media(max-width:1279px),(max-height:719px){
 .dash1 .a-sum .gc .gbox{height:170px;min-height:0;flex:none}
 .dash1 .a-sum .gc .gbox svg{width:auto!important;max-width:100%!important;height:100%!important;margin:0 auto}
-.a-kpi svg.kch{flex:none;height:150px}
 .dash1>.a-fin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:16px}
 .dash1>.row3>.c{min-height:220px}}
 .dash1>.a-goals{grid-column:1/-1!important}
@@ -809,37 +800,19 @@ body.compact .dash1{grid-template-rows:calc(var(--dh)*.32) calc(var(--dh)*.68) a
 .gtri{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent var(--gc,var(--tx)) transparent transparent;pointer-events:none}
 #stx .optg>:last-child:nth-child(odd) .opts{max-width:820px;display:block;margin:0 auto}
 /* ===== V146: dashboard layout + goal-style cards ===== */
-@media(min-width:1280px){.dash1>.c.a-wf{grid-column:1/13!important}.dash1>.c.a-cf{grid-column:13/25!important}
-.dash1>.row3.r3{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)!important}}
+@media(min-width:1280px){.dash1>.c.a-wf{grid-column:1/13!important}.dash1>.c.a-cf{grid-column:13/25!important}}
 .a-cf{padding:8px 12px!important}
 .row3>.a-goals{overflow:auto!important}
 .gx{gap:6px!important;padding:12px 14px!important;justify-content:flex-start!important}
-.gx .gxh{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
-.gx .gxt{font-size:var(--fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
-.gx .gxsp{flex:1}
-.gx .chp{font-size:var(--fs-xs);font-weight:600;padding:2px 9px;border-radius:var(--r-p);border:1px solid var(--bd);background:var(--card2);color:var(--mu);white-space:nowrap}
-.gx .chp.ok{color:var(--ok);border-color:transparent;background:color-mix(in srgb,var(--ok) 15%,transparent)}
-.gx .chp.am{color:var(--am);border-color:transparent;background:color-mix(in srgb,var(--am) 15%,transparent)}
-.gx .chp.rd{color:var(--rd);border-color:transparent;background:color-mix(in srgb,var(--rd) 15%,transparent)}
 .gx .kbt{padding:0 6px;min-height:0;height:24px;width:24px;font-size:var(--fs-md);border-radius:var(--r-s);background:transparent;border:1px solid var(--bd);color:var(--mu);box-shadow:none;flex:none}
-.gx .gxm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .gx .kp{font-size:clamp(26px,2.3vw,40px);font-weight:800;line-height:1}
 .gx .ks{font-size:var(--fs-xs);font-weight:700;padding:3px 10px;border-radius:var(--r-p);white-space:nowrap}
 .gx .ks.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
 .gx .ks.am{color:var(--am);background:color-mix(in srgb,var(--am) 16%,transparent)}
 .gx .ks.rd{color:var(--rd);background:color-mix(in srgb,var(--rd) 16%,transparent)}
-.gx .gxa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-md);color:var(--mu)}
-.gx .gxa b{color:var(--tx)}
-.gx .kbar{position:relative;height:8px;border-radius:var(--r-p);background:var(--card2);border:1px solid var(--bd);margin:2px 0 4px;flex:none}
-.gx .kbar i{position:absolute;left:0;top:0;bottom:0;border-radius:var(--r-p);background:var(--pr);transition:width .9s cubic-bezier(.22,1,.36,1)}
-.gx .kbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--am);text-decoration:none;border-radius:2px}
 .gx .cbox{flex:1;min-height:56px}
-.gx .gxf{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--mu);border-top:1px solid var(--bd);padding-top:6px;flex:none}
-.gx .gxf b{color:var(--tx)}
 .a-sum .srx{font-size:var(--fs-xs);color:var(--mu)}
 @media(max-width:1279px),(max-height:719px){.gx .cbox{min-height:130px}}
-@media(min-width:1280px) and (max-height:780px){.a-kpi .gxf{display:none}}
-@media(min-width:1280px) and (max-height:880px){.a-kpi .gxa{display:none}}
 
 /* ===== V147: combined income savings report ===== */
 @media(min-width:1280px){.dash1>.c.a-g2{grid-column:20/25!important}.dash1>.c.a-tbl{grid-column:1/-1!important}}
@@ -875,8 +848,8 @@ button.addb:not(.p):hover{color:var(--pr);border-color:var(--pr)}
 .gal{margin-top:12px;padding:8px 10px;border-radius:var(--r-s);cursor:pointer}
 .gal:hover{background:var(--card2)}
 .gal .gapc{font-size:var(--fs-sec);font-weight:800}
-.gbar2{height:18px;background:var(--bd);margin:8px 0;border-radius:2px;overflow:hidden}
-.gbar2 i{display:block;height:100%;background:var(--pr);border-radius:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.gbar2{height:18px;background:var(--bd);margin:8px 0;border-radius:999px;overflow:hidden}
+.gbar2 i{display:block;height:100%;background:var(--pr);border-radius:999px;transition:width .9s cubic-bezier(.22,1,.36,1)}
 .lgn{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--mu);cursor:help;padding:2px 10px 2px 6px;border:1px solid var(--bd);border-radius:var(--r-p);background:var(--card2);vertical-align:middle;margin-right:8px}
 .lgn .lgi{font-style:normal;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:700}
 .lgn .lgp{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:70;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-s);box-shadow:0 8px 24px rgba(0,0,0,.2);padding:8px 12px;flex-direction:column;gap:6px;width:max-content;max-width:min(360px,80vw)}
@@ -921,7 +894,11 @@ button.addb:not(.p):hover{color:var(--pr);border-color:var(--pr)}
 @keyframes iyo{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
 
 .a-cf .cfh b{font-size:var(--fs-md)!important;letter-spacing:.02em}
-.a-cf .cfh small{font-size:10px!important}
+.a-cf .cfh small{font-size:10px!important}.bxr input[type=range]:active::-webkit-slider-thumb,.bxr input[type=range]:active::-moz-range-thumb{animation:none!important;transition:none!important}
+.bxr input[type=range]{touch-action:pan-y;will-change:contents}
+.a-sv .yn{display:inline-flex;align-items:center;gap:6px;margin-left:12px;vertical-align:middle;text-transform:none;letter-spacing:0}
+.a-sv .yn button{padding:0 10px;min-height:0;height:28px;font-size:var(--fs-md);border-radius:var(--r-s)}
+.a-sv .yn b{font-size:var(--fs-md);min-width:42px;text-align:center}
 #auth{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
 #auth .ac{width:min(380px,100%);background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
 #auth h2{margin:0 0 2px;font-size:20px}#auth p{margin:0 0 6px;color:var(--mu);font-size:var(--fs-md)}#auth label{font-size:var(--fs-lbl);color:var(--mu);font-weight:600}
@@ -938,7 +915,7 @@ const D=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
 const iso=t=>new Date(t).toISOString().slice(0,10);
 const today=()=>{const n=new Date();return iso(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const mLab=d=>MON[+d.slice(5,7)-1]+' '+d.slice(2,4);
+const mLab=d=>MON[+d.slice(5,7)-1]+' '+d.slice(2,4),mAx=(d,first)=>{const m=+d.slice(5,7);return MON[m-1]+(m===1||first?' ’'+d.slice(2,4):'')};
 function niceTicks(lo,hi,n=4){const r=hi-lo;if(!(r>0))return[lo];const raw=r/n,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(x=>x*m).find(x=>x>=raw*.999)||m*10,t=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)t.push(Math.round(v/st)*st);return t}
 const fa=v=>{const a=Math.abs(v),g=v<0?'−':'';return g+(a>=1e9?(+(a/1e9).toFixed(a%1e9<1e7?0:1))+'B':a>=1e6?Math.round(a/1e6)+'M':a>=1e3?Math.round(a/1e3)+'k':Math.round(a))};
 /* ===== V148: legends folded into hover notes ===== */
@@ -1061,9 +1038,9 @@ function dash(){const m=metrics(),{L,P,I,A,wavg}=m,w=balance(),t=today();
  <div class="c k est a-g2"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><small>Expected interest to maturity ${ti(`Total interest still to be earned on active deposits through maturity. Accrued to date: ${vnd(A)}.`)}</small><small><span class="tp" tabindex="0" data-tip="Expected interest ÷ 365">≈ ${vnd(I/365)} / day</span></small></div><div class="v">${vnd(I)}</div><small style="color:var(--mu)">Accrued: <b>${vnd(A)}</b> · remaining ${vnd(Math.max(0,I-A))}</small>${g2Rows(L,I,A,t)}</div>
  ${growMode==='perf'?perfCard('a-wf'):wfCard('a-wf')}
  ${cfCard('a-cf')}
+ ${srCard()}
  <div class="c a-tbl"><div><b>Savings portfolio</b> ${ti(`Click a row for details · ${L.length} active deposits`)}</div><div class="tw"><table><tr><th>#</th><th>Bank</th><th style="text-align:right">Principal</th><th>Rate · Term</th><th>Maturity</th><th style="text-align:right" title="Total interest over the full term (including amounts received upfront/monthly). Amount still to receive: see Est. total">Est. interest</th><th style="text-align:right" title="Principal + interest still receivable at maturity (net of upfront/monthly interest)">Est. total</th><th style="text-align:right">Interest / mo</th><th>Progress</th><th>Status</th></tr>${rows||'<tr><td colspan="10">No savings deposits yet.</td></tr>'}</table></div></div>
- <div class="row3">${rateCard()}${goalsCard()}</div>
- ${srCard()}</div>`}
+ <div class="row3">${rateCard()}${goalsCard()}</div></div>`}
 function g2Rows(L,I,A,t){const y0=t.slice(0,4)+'-01-01',rec=S.txs.filter(x=>x.type==='interest_received'&&x.date>=y0&&x.date<=t).reduce((q,x)=>q+x.amount,0),P=L.reduce((x,a)=>x+a.principal,0),avg=P?L.reduce((x,a)=>x+Math.max(0,days(t,a.maturity))*a.principal,0)/P/30.44:0,pc=I>0?Math.min(100,A/I*100):0;
  return`<div class="g2r"><div class="g2p"><span>Accrued so far</span><b>${pc.toFixed(0)}%</b></div><div class="pgb" style="height:8px"><i style="width:${pc}%"></i></div><div class="g2p"><span>Received this year</span><b>${vnd(rec)}</b></div><div class="g2p"><span>Avg. time to maturity ${ti('Weighted by principal across active deposits.')}</span><b>${avg.toFixed(1)} months</b></div></div>`}
 function svSum(ex,exP,exI,SM,smP,smI){
@@ -1507,23 +1484,11 @@ try{let _rt;addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(()=>
 /* ===== Projection (compound growth) & annual report ===== */
 
 /* ===== KPI: savings goal vs plan (S.kpi = {goal, base, start, date}) ===== */
-const kpiOK=k=>!!(k&&k.goal>0&&k.goal>k.base&&k.date>k.start);
-function kpiCard(cur,t){const k=S.kpi,ok=kpiOK(k),hd=(tp,ch)=>`<div class="gxh"><span class="gxt">Savings goal</span>${ti(tp)}<span class="gxsp"></span>${ch||''}<button class="kbt" onclick="kpiDlg()" title="Edit goal" aria-label="Edit goal">⚙</button></div>`;
- if(!ok)return`<div class="c k a-kpi gx">${hd('Set a total-asset target and a deadline to track progress against plan.')}<div class="kemp"><button class="p" onclick="kpiDlg()">Set goal</button></div></div>`;
- const tot=days(k.start,k.date),el=Math.max(0,Math.min(tot,days(k.start,t))),span=k.goal-k.base,plan=k.base+span*el/tot,gap=cur-plan,pr=Math.max(0,Math.min(1,(cur-k.base)/span)),ml=Math.max(0,days(t,k.date)/30.44),need=ml>0?Math.max(0,k.goal-cur)/ml:null,
- st=cur>=k.goal?['ok','Goal reached']:gap>=0?['ok','Ahead of plan']:gap>=-.05*span?['am','Near plan']:['rd','Behind plan'],
- pace=(cur-k.base)/Math.max(.5,el/30.44),projPct=Math.max(0,Math.min(9.99,(cur+pace*ml-k.base)/span)),
- tip='Progress = (current − start) ÷ (goal − start). The plan rises evenly from '+fd(k.start)+' to '+fd(k.date)+'.\nCurrent: '+vnd(cur)+'\nPlan today: '+vnd(plan)+'\nDifference: '+(gap>=0?'+':'−')+vnd(Math.abs(gap))+'\nGoal: '+vnd(k.goal)+'\n'+(cur>=k.goal?'Goal reached.':need==null?'Past deadline, shortfall '+vnd(k.goal-cur):'Need '+vnd(need)+'/month to hit the deadline')+'\nProjected at the current pace: '+Math.round(projPct*100)+'% of the goal by the deadline.';
- const [W,H]=CZ.gk,pts=[];for(let i=0;i<=Math.min(72,Math.ceil(tot/30.44));i++){const d=addMonths(k.start,i);if(d>t)break;pts.push([days(k.start,d),assetsAt(d)])}pts.push([el,cur]);
- const lo=Math.min(k.base,...pts.map(p=>p[1])),hi=Math.max(k.goal,...pts.map(p=>p[1]));
- return`<div class="c k a-kpi gx">${hd(tip,`<span class="chp">Due ${fd(k.date)}</span>`)}<div class="gxm"><span class="kp">${Math.round(pr*100)}%</span><span class="ks ${st[0]}">${st[1]}${cur<k.goal?' · '+(gap>=0?'+':'−')+fm(Math.abs(gap)):''}</span></div><div class="gxa"><span>Accumulated: <b>${fm(cur)}</b> / <b>${fm(k.goal)}</b></span>${cur<k.goal?`<span class="chp ${st[0]}">Short ${((1-pr)*100).toFixed(1)}%</span>`:''}</div><div class="kbar"><i style="width:${(pr*100).toFixed(1)}%"></i><u style="left:${(el/tot*100).toFixed(1)}%"></u></div><div class="cbox" data-cz="gk">${glChart(W,H,[[0,k.base],[tot,k.goal]],pts,tot,lo,hi,'Goal '+fm(k.goal),'Now '+fm(cur),'var(--bl)',mLab(k.start),mLab(k.date),st[0]==='rd'?'var(--rd)':st[0]==='am'?'var(--am)':'var(--ok)')}</div><div class="gxf"><span>${cur>=k.goal?'Goal reached':need==null?'Past deadline':`Need ~<b>${fm(need)}</b>/mo · ${Math.ceil(ml)} mo left`}</span><span>Projected <b>${Math.round(projPct*100)}%</b> by ${mLab(k.date)}</span></div></div>`}
-function kpiDlg(){const k=S.kpi||{},st=k.start||today(),base=k.base!=null?k.base:Math.round(assetsAt(st));
- openDlg(`<h3>Savings goal</h3><small>The plan rises evenly from the starting point to the goal. Stored with your data and included in backups.</small><label>Start date</label><input id="kp_s" type="date" value="${st}"><label>Total assets at start (VND)</label><input id="kp_b" class="money" inputmode="numeric" value="${fN(base)}"><button type="button" onclick="$('#kp_b').value=fN(assetsAt($('#kp_s').value||today()))" style="margin-top:6px">Use actual assets on the start date</button><label>Goal: total assets (VND)</label><input id="kp_g" class="money" inputmode="numeric" value="${k.goal?fN(k.goal):''}"><label>Deadline</label><input id="kp_d" type="date" value="${k.date||addMonths(today(),12)}"><div id="kp_e" class="err"></div><div class="row" style="margin-top:14px"><span>${S.kpi?'<button onclick="kpiDel()">Delete goal</button>':''}</span><span style="display:flex;gap:8px"><button onclick="closeDlg()">Cancel</button><button class="p" onclick="kpiSave()">Save</button></span></div>`)}
-function kpiSave(){const k={start:$('#kp_s').value,base:mv($('#kp_b')),goal:mv($('#kp_g')),date:$('#kp_d').value};
- if(!k.start||!k.date||k.date<=k.start)return void($('#kp_e').textContent='Deadline must be after the start date.');
- if(!(k.goal>k.base))return void($('#kp_e').textContent='Goal must be greater than assets at start.');
- S.kpi=k;closeDlg();commit()}
-function kpiDel(){S.kpi=null;try{localStorage.removeItem(KEY+'.kpi')}catch(e){}closeDlg();commit()}
+
+
+
+
+
 const SDEF=()=>({p0:null,add:10e6,r:[3,5,7],inf:3,yrs:30,goal:0});
 const sget=()=>({...SDEF(),...(S.simcfg||{})});
 const simA0=()=>balance()+live().reduce((x,a)=>x+a.principal,0);
@@ -1710,12 +1675,9 @@ function addDlg(w,p={}){SIMC=p.simId||null;openDlg(`<h3>Sổ tiết kiệm mới
 function saveAcc(force){const g=i=>$('#'+i).value;const r=createAccount({force:!!force,bank:g('fb'),acc:g('fa'),principal:+g('fp'),rate:+g('fr'),term:+g('ft'),start:g('fs'),earlyRate:+g('fe'),payType:g('fy'),rollover:g('fo'),tags:getTags()},true);
  if(r.errors){$('#fe2').innerHTML=r.errors.map(esc).join('<br>')+(r.soft?'<br><button class="mini" onclick="saveAcc(1)">Vẫn lưu</button>':'');return}closeDlg();simDone();commit()}
 function txDlg(){openDlg(`<h3>Giao dịch ví</h3><label>Loại</label><select id="tt">${['deposit','withdrawal','other_income','other_expense'].map(t=>`<option value="${t}">${TYPE_VN[t]}</option>`).join('')}</select><label>Số tiền</label><input id="ta" type="number"><label>Ngày</label><input id="td" type="date" value="${today()}"><label>Mô tả</label><input id="tm"><label>Tag</label>${tagBoxes()}<div id="fe2" class="err"></div><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="saveTx()">Lưu</button></div>`)}
-function descDlg(id){const t=S.txs.find(x=>x.id===id);if(!t)return;openDlg(`<h3>Sửa mô tả giao dịch</h3><small>${fd(t.date)} · ${TYPE_VN[t.type]||t.type} · ${vnd(t.amount)}. Chỉ đổi phần mô tả, số tiền và số dư giữ nguyên.</small><label>Mô tả</label><input id="dsc_i" value="${esc(t.desc||'')}" onkeydown="if(event.key==='Enter')descSave('${id}')"><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="descSave('${id}')">Lưu</button></div>`);setTimeout(()=>{const e=$('#dsc_i');if(e){e.focus();e.select()}},50)}
-function dateDlg(id){const t=S.txs.find(x=>x.id===id);if(!t)return;openDlg(`<h3>Sửa ngày giao dịch</h3><small>${TYPE_VN[t.type]||t.type} · ${vnd(t.amount)}${t.desc?' · '+esc(t.desc):''}.${t.savingsId?' Giao dịch này gắn với một sổ tiết kiệm: chỉ ngày ghi nhận trong ví đổi, ngày gửi/đáo hạn của sổ giữ nguyên.':''}</small><label>Ngày giao dịch</label><input id="dt_i" type="date" value="${t.date}" onkeydown="if(event.key==='Enter')dateSave('${id}')"><div id="dt_e" class="err" style="color:var(--rd);margin-top:6px"></div><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="dateSave('${id}')">Lưu</button></div>`);setTimeout(()=>{const e=$('#dt_i');if(e)e.focus()},50)}
-function dateSave(id){const t=S.txs.find(x=>x.id===id),v=$('#dt_i').value;if(!t)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){$('#dt_e').textContent='Hãy chọn một ngày hợp lệ';return}
- const old=t.date;t.date=v;const o=S.txs.map((x,i)=>[x,i]).sort((p,q)=>p[0].date<q[0].date?-1:p[0].date>q[0].date?1:p[1]-q[1]);let b=S.openingBalance,bad=null;for(const [x] of o){b+=signed(x);if(b<0){bad=x.date;break}}
- if(bad){t.date=old;$('#dt_e').textContent='Ngày này làm số dư ví âm tại '+fd(bad)+'. Hãy chọn ngày khác.';return}
- closeDlg();commit();note('Đã đổi ngày giao dịch sang '+fd(v)+'.')}
+
+
+
 const MANUAL_TX=['deposit','withdrawal','other_income','other_expense'];
 function txEdit(id){const t=S.txs.find(x=>x.id===id);if(!t)return;const man=MANUAL_TX.includes(t.type)&&!t.savingsId;
  openDlg(`<h3>Sửa giao dịch</h3>${man?'':`<small>Giao dịch này gắn với sổ tiết kiệm (${TYPE_VN[t.type]||t.type}): chỉ sửa được ngày ghi nhận, mô tả và tag; loại và số tiền do sổ quyết định.</small>`}<label>Loại</label>${man?`<select id="te_t">${MANUAL_TX.map(k=>`<option value="${k}" ${t.type===k?'selected':''}>${TYPE_VN[k]}</option>`).join('')}</select>`:`<input value="${esc(TYPE_VN[t.type]||t.type)}" disabled>`}<label>Số tiền</label><input id="te_a" type="number" value="${t.amount}" ${man?'':'disabled'}><label>Ngày</label><input id="te_d" type="date" value="${t.date}"><label>Mô tả</label><input id="te_m" value="${esc(t.desc||'')}"><label>Tag</label>${tagBoxes(t.tags||[])}<div id="te_e" class="err" style="color:var(--rd);margin-top:6px"></div><div class="row" style="margin-top:14px"><button class="d" onclick="txDel('${id}')" ${man?'':'style="display:none"'}>Xóa</button><button onclick="closeDlg()">Hủy</button><button class="p" onclick="txSave('${id}')">Lưu</button></div>`)}
@@ -1726,7 +1688,7 @@ function txSave(id){const t=S.txs.find(x=>x.id===id);if(!t)return;const man=MANU
  if(bad){Object.assign(t,old);e.textContent='Thay đổi này làm số dư ví âm tại '+fd(bad)+'.';return}
  t.desc=$('#te_m').value.trim();t.tags=getTags();closeDlg();commit();note('Đã cập nhật giao dịch.')}
 function txDel(id){const t=S.txs.find(x=>x.id===id);if(!t||!confirm('Xóa giao dịch này?'))return;const i=S.txs.indexOf(t);S.txs.splice(i,1);let b=S.openingBalance;for(const x of [...S.txs].sort((p,q)=>p.date.localeCompare(q.date))){b+=signed(x);if(b<0){S.txs.splice(i,0,t);$('#te_e').textContent='Xóa giao dịch này làm số dư ví âm.';return}}closeDlg();commit();note('Đã xóa giao dịch.')}
-function descSave(id){const t=S.txs.find(x=>x.id===id);if(t)t.desc=$('#dsc_i').value.trim();closeDlg();commit()}
+
 function saveTx(){const t=$('#tt').value,a=+$('#ta').value;if(!(a>0)){$('#fe2').textContent='Số tiền phải > 0';return}
  if(!CREDIT.includes(t)&&a>balance()){$('#fe2').textContent='Vượt quá số dư ví';return}addTx(t,a,$('#tm').value,undefined,$('#td').value,getTags());closeDlg();commit()}
 function earlyDlg(id){const a=S.accounts.find(x=>x.id===id),n=days(a.start,today()),i=a.payType==='upfront'?0:Math.max(0,earlyInterest(a,today())-(a.interestPaid||0));
@@ -1749,13 +1711,11 @@ function dataCheck(D){D=D||S;const w=[],fin=Number.isFinite,A=D.accounts||[],T=D
   if(!fin(+a.principal)||!(+a.principal>0))w.push(['High','Sổ '+n+': số gốc không hợp lệ']);
   if(!fin(+a.rate)||a.rate<0||a.rate>30)w.push(['High','Sổ '+n+': lãi suất ngoài khoảng 0–30%']);
   if(!isD(a.start)||!isD(a.maturity))w.push(['High','Sổ '+n+': ngày gửi/đáo hạn không hợp lệ']);
-  if(a.status==='closed'&&!a.closedAt)w.push(['Low','Sổ '+n+' đã đóng nhưng thiếu ngày đóng (closedAt): app tạm dùng ngày đáo hạn']);
+  if(a.status==='closed'&&!a.closedAt)w.push(['Low','Sổ '+n+' đã đóng nhưng thiếu ngày đóng: app tạm dùng ngày đáo hạn. Cách xử lý: mở sổ ở tab Sổ tiết kiệm → bấm vào sổ → Sửa → nhập "Ngày đóng sổ"']);
   const e=+a.earlyRate;if(fin(e)&&e>0&&med>0&&(e<med/5||e>med*5))w.push(['Medium','Sổ '+n+': lãi rút trước hạn '+e+'% lệch xa các sổ khác (thường ~'+med+'%). Kiểm tra đơn vị (% hay thập phân)']);
   if(fin(e)&&fin(+a.rate)&&e>a.rate)w.push(['Medium','Sổ '+n+': lãi rút trước hạn '+e+'% cao hơn lãi suất sổ '+a.rate+'%'])});
  T.forEach(t=>{if(!fin(+t.amount)||!(+t.amount>=0)||!isD(t.date))w.push(['High','Giao dịch '+(t.id||'?')+': số tiền/ngày không hợp lệ'])});
  try{let b=+D.openingBalance||0;[...T].sort((x,y)=>String(x.date).localeCompare(String(y.date))).forEach(t=>{b+=(CREDIT.includes(t.type)?1:-1)*(+t.amount||0);if(b<0&&!w.some(z=>z[1].startsWith('Số dư ví')))w.push(['High','Số dư ví âm tại '+fd(t.date)])})}catch(e){}
- try{const p=payP(),act=(D.pay&&D.pay.act)||{};Object.keys(act).sort().forEach(ym=>{const o=act[ym],bd=(D.pay.bud||{})[ym];if(bd&&(+bd.tax||0)>0&&!(+o.tax||0))w.push(['Medium','Payroll '+ym+': thuế thực tế = 0 nhưng Budget = '+vnd(bd.tax)+'. Kiểm tra dữ liệu thực tế']);
-   else if(p&&p.br){const ex=payTaxF(payTI(o,p),p);if(ex>1e5&&(+o.tax||0)>0&&Math.abs(ex-o.tax)/ex>.3)w.push(['Low','Payroll '+ym+': thuế thực tế '+vnd(o.tax)+' lệch >30% so với bảng thuế ('+vnd(Math.round(ex))+')'])}})}catch(e){}
  try{const act=A.filter(a=>a.status!=='closed').reduce((x,a)=>x+(+a.principal||0),0),ra=D.retire&&+D.retire.assets;if(fin(ra)&&ra>0&&act>0&&Math.abs(ra-act)/act>.5)w.push(['Low','Tài sản nghỉ hưu ('+vnd(ra)+') khác xa tổng gốc đang gửi ('+vnd(act)+'): kiểm tra có đang tính trùng hoặc thiếu nguồn không'])}catch(e){}
  return w}
 function dataCheckCard(){const w=dataCheck(),C={High:'var(--rd)',Medium:'var(--wn,#d97706)',Low:'var(--mu)'};return`<div class="c"><b>🩺 Kiểm tra dữ liệu</b>${w.length?`<ul style="margin:8px 0 0;padding-left:18px">${w.map(x=>`<li><span style="color:${C[x[0]]};font-weight:600">${x[0]}</span> · ${esc(x[1])}</li>`).join('')}</ul><small>Chỉ cảnh báo, app không tự sửa hay xóa dữ liệu.</small>`:'<p style="margin:8px 0 0">Không phát hiện bất thường.</p>'}</div>`}
@@ -1775,14 +1735,15 @@ const delTag=i=>{const t=S.tags[i];if([...S.accounts,...S.txs].some(a=>(a.tags||
 const renTag=i=>openDlg(`<h3>Đổi tên tag</h3><input id="rt" value="${esc(S.tags[i])}"><div id="fe2" class="err"></div><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="renTagGo(${i})">Lưu</button></div>`);
 const renTagGo=i=>{const o=S.tags[i],v=$('#rt').value.trim();if(!v||S.tags.some((t,k)=>k!==i&&t.toLowerCase()===v.toLowerCase())){$('#fe2').textContent='Tên trống hoặc đã tồn tại';return}S.tags[i]=v;[...S.accounts,...S.txs].forEach(a=>a.tags=(a.tags||[]).map(x=>x===o?v:x));closeDlg();commit()};
 function detDlg(id){const a=S.accounts.find(x=>x.id===id);if(!a)return;const t=S.txs.filter(x=>x.savingsId===id);
- openDlg(`<h3>${esc(a.bank)}${a.accountNumber?' · '+esc(a.accountNumber):''}</h3><p>Gốc ${vnd(a.principal)} · ${a.rate}% · ${a.term} tháng<br>${fd(a.start)} → ${fd(a.maturity)} · đã gửi ${Math.max(0,days(a.start,today()))} ngày, còn ${Math.max(0,days(today(),a.maturity))} ngày<br>Lãi dự kiến ${vnd(expInterest(a))} · tổng ${vnd(a.principal+expInterest(a))}<br>Rút trước hạn ${a.earlyRate||0}% · ${RO_VN[a.rollover]}<br>${tagsH(a)}${a.notes?'<br><i>'+esc(a.notes)+'</i>':''}</p><b>Giao dịch liên quan</b>${t.map(x=>`<div class="row" style="margin-top:4px"><small>${fd(x.date)}</small> ${tyb(x.type)}<span class="${CREDIT.includes(x.type)?'pos':'neg'}">${CREDIT.includes(x.type)?'+':'−'}${vnd(x.amount)}</span></div>`).join('')||'<p><small>Không có (sổ gửi ngoài ví)</small></p>'}<div class="row" style="margin-top:14px"><button onclick="closeDlg()">Đóng</button><button onclick="editDlg('${a.id}')">Sửa</button><button class="d" onclick="delDlg('${a.id}')">Xóa</button>${a.status==='closed'&&!S.accounts.some(x=>x.renewedFrom===a.id)?`<button class="p" onclick="renewDlg('${a.id}')">Tạo tái tục</button>`:''}</div>`)}
+ openDlg(`<h3>${esc(a.bank)}${a.accountNumber?' · '+esc(a.accountNumber):''}</h3><p>Gốc ${vnd(a.principal)} · ${a.rate}% · ${a.term} tháng<br>${fd(a.start)} → ${fd(a.maturity)} · đã gửi ${Math.max(0,days(a.start,today()))} ngày, còn ${Math.max(0,days(today(),a.maturity))} ngày<br>Lãi dự kiến ${vnd(expInterest(a))} · tổng ${vnd(a.principal+expInterest(a))}<br>Rút trước hạn ${a.earlyRate||0}% · ${RO_VN[a.rollover]}${a.status==='closed'?`<br>Đã đóng: ${a.closedAt?fd(a.closedAt):'<span style="color:var(--rd)">chưa có ngày đóng (đang dùng ngày đáo hạn '+fd(a.maturity)+')</span> — bấm Sửa để nhập'}`:''}<br>${tagsH(a)}${a.notes?'<br><i>'+esc(a.notes)+'</i>':''}</p><b>Giao dịch liên quan</b>${t.map(x=>`<div class="row" style="margin-top:4px"><small>${fd(x.date)}</small> ${tyb(x.type)}<span class="${CREDIT.includes(x.type)?'pos':'neg'}">${CREDIT.includes(x.type)?'+':'−'}${vnd(x.amount)}</span></div>`).join('')||'<p><small>Không có (sổ gửi ngoài ví)</small></p>'}<div class="row" style="margin-top:14px"><button onclick="closeDlg()">Đóng</button><button onclick="editDlg('${a.id}')">Sửa</button><button class="d" onclick="delDlg('${a.id}')">Xóa</button>${a.status==='closed'&&!S.accounts.some(x=>x.renewedFrom===a.id)?`<button class="p" onclick="renewDlg('${a.id}')">Tạo tái tục</button>`:''}</div>`)}
 const renewDlg=id=>{const a=S.accounts.find(x=>x.id===id);closeDlg();addDlg(true,a)};
 const canEditMoney=a=>a.status!=='closed'&&!a.renewedFrom;
 function updateAccount0(id,f){const a=S.accounts.find(x=>x.id===id);if(!a)return{errors:['Không tìm thấy sổ']};const full=canEditMoney(a),e=[];
- if(!f.bank.trim())e.push('Nhập tên ngân hàng');if(!(f.earlyRate>=0&&f.earlyRate<=30))e.push('Lãi rút trước hạn 0–30%');
+ if(a.status==='closed'&&f.closedAt&&(!/^\d{4}-\d{2}-\d{2}$/.test(f.closedAt)||f.closedAt<a.start))e.push('Ngày đóng phải hợp lệ và không trước ngày gửi');if(!f.bank.trim())e.push('Nhập tên ngân hàng');if(!(f.earlyRate>=0&&f.earlyRate<=30))e.push('Lãi rút trước hạn 0–30%');
  if(full){if(!(f.principal>0))e.push('Số tiền gốc phải > 0');if(!(f.rate>0&&f.rate<=30))e.push('Lãi suất 0–30%/năm');if(!(f.term>0))e.push('Kỳ hạn phải > 0');if(!f.start)e.push('Chọn ngày gửi')}
  if(e.length)return{errors:e};
  const base={bank:f.bank.trim(),accountNumber:f.acc,earlyRate:f.earlyRate,rollover:f.rollover,notes:f.notes,tags:f.tags,updatedAt:new Date().toISOString()};
+ if(a.status==='closed'&&f.closedAt!==undefined){if(f.closedAt)base.closedAt=f.closedAt;else delete a.closedAt}
  if(!full){Object.assign(a,base);return{ok:1}}
  /* rebuild this account's ledger entries from the new data (validate first, mutate after) */
  const own=t=>t.savingsId===id&&(t.type==='savings_deposit'||t.type==='interest_received'),avail=balance()-S.txs.filter(own).reduce((x,t)=>x+signed(t),0);
@@ -1794,14 +1755,14 @@ function updateAccount0(id,f){const a=S.accounts.find(x=>x.id===id);if(!a)return
  return{ok:1}}
 const fv=x=>x===true?'Có':x===false?'Không':(x??'—')===''?'—':(x??'—');
 function updateAccount(id,f){const a=S.accounts.find(x=>x.id===id),b=a?{...a}:null,r=updateAccount0(id,f);
- if(r.ok&&b){const K={bank:'Ngân hàng',accountNumber:'Số TK',principal:'Gốc',rate:'Lãi suất',term:'Kỳ hạn',start:'Ngày gửi',payType:'Trả lãi',earlyRate:'Lãi rút sớm',rollover:'Đáo hạn',notes:'Ghi chú'},ch=Object.entries(K).filter(([k])=>String(b[k]??'')!==String(a[k]??'')).map(([k,l])=>`${l}: ${fv(b[k])} → ${fv(a[k])}`);if(JSON.stringify(b.tags||[])!==JSON.stringify(a.tags||[]))ch.push('Tag thay đổi');if(ch.length)logEvt('edit',a,ch.join('; '))}return r}
+ if(r.ok&&b){const K={bank:'Ngân hàng',accountNumber:'Số TK',principal:'Gốc',rate:'Lãi suất',term:'Kỳ hạn',start:'Ngày gửi',payType:'Trả lãi',earlyRate:'Lãi rút sớm',rollover:'Đáo hạn',notes:'Ghi chú',closedAt:'Ngày đóng'},ch=Object.entries(K).filter(([k])=>String(b[k]??'')!==String(a[k]??'')).map(([k,l])=>`${l}: ${fv(b[k])} → ${fv(a[k])}`);if(JSON.stringify(b.tags||[])!==JSON.stringify(a.tags||[]))ch.push('Tag thay đổi');if(ch.length)logEvt('edit',a,ch.join('; '))}return r}
 function deletePreview(id){const rel=S.txs.filter(t=>t.savingsId===id),eff=-rel.reduce((x,t)=>x+signed(t),0);return{n:rel.length,eff,after:balance()+eff}}
 function deleteAccount(id){if(deletePreview(id).after<0)return false;const a0=S.accounts.find(x=>x.id===id),gids=S.groups.filter(g=>g.ids.includes(id)).map(g=>g.id);if(a0){S.trash=S.trash||[];S.trash.unshift({id:uid(),at:new Date().toISOString(),acc:{...a0},txs:S.txs.filter(t=>t.savingsId===id),evs:S.events.filter(x=>x.startsWith(id+'|')),gids});logEvt('delete',a0,vnd(a0.principal)+' · đã chuyển vào thùng rác')}S.txs=S.txs.filter(t=>t.savingsId!==id);S.events=S.events.filter(x=>!x.startsWith(id+'|'));S.accounts=S.accounts.filter(a=>a.id!==id);S.groups.forEach(g=>g.ids=g.ids.filter(x=>x!==id));S.groups=S.groups.filter(g=>g.ids.length>1);if(wf.sav===id)wf.sav='';return true}
 function editDlg(id){const a=S.accounts.find(x=>x.id===id),m=canEditMoney(a),d=m?'':'disabled';
  const note=m?'Đổi số tiền/ngày gửi sẽ cập nhật lại giao dịch gửi và lãi của sổ này trong ví.':(a.renewedFrom?'Sổ tái tục: chỉ sửa được thông tin mô tả. Nếu sai số liệu, hãy xóa và tạo lại.':'Sổ đã đóng: chỉ sửa được thông tin mô tả để giữ sổ cái đúng.');
- openDlg(`<h3>Sửa sổ</h3><small>${note}</small><label>Ngân hàng</label><input id="eb" value="${esc(a.bank)}"><label>Số tài khoản</label><input id="ea" value="${esc(a.accountNumber)}"><label>Số tiền gốc</label><input id="ep" type="number" value="${a.principal}" ${d}><label>Lãi suất %/năm</label><input id="er" type="number" step="0.01" value="${a.rate}" ${d}><label>Kỳ hạn (tháng)</label><input id="et" type="number" value="${a.term}" ${d}><label>Ngày gửi</label><input id="es" type="date" value="${a.start}" ${d}><label>Trả lãi</label><select id="ey" ${d}>${[['at_maturity','Cuối kỳ'],['monthly','Hàng tháng'],['upfront','Trả trước']].map(([k,v])=>`<option value="${k}" ${a.payType===k?'selected':''}>${v}</option>`).join('')}</select><label>Lãi rút trước hạn %</label><input id="ee" type="number" step="0.01" value="${a.earlyRate||0}"><label>Khi đáo hạn</label><select id="eo">${Object.entries(RO_VN).map(([k,v])=>`<option value="${k}" ${a.rollover===k?'selected':''}>${v}</option>`).join('')}</select><label>Ghi chú</label><input id="en" value="${esc(a.notes)}"><label>Tag</label>${tagBoxes(a.tags)}<div id="fe2" class="err"></div><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="saveEdit('${id}')">Lưu</button></div>`)}
+ openDlg(`<h3>Sửa sổ</h3><small>${note}</small><label>Ngân hàng</label><input id="eb" value="${esc(a.bank)}"><label>Số tài khoản</label><input id="ea" value="${esc(a.accountNumber)}"><label>Số tiền gốc</label><input id="ep" type="number" value="${a.principal}" ${d}><label>Lãi suất %/năm</label><input id="er" type="number" step="0.01" value="${a.rate}" ${d}><label>Kỳ hạn (tháng)</label><input id="et" type="number" value="${a.term}" ${d}><label>Ngày gửi</label><input id="es" type="date" value="${a.start}" ${d}><label>Trả lãi</label><select id="ey" ${d}>${[['at_maturity','Cuối kỳ'],['monthly','Hàng tháng'],['upfront','Trả trước']].map(([k,v])=>`<option value="${k}" ${a.payType===k?'selected':''}>${v}</option>`).join('')}</select><label>Lãi rút trước hạn %</label><input id="ee" type="number" step="0.01" value="${a.earlyRate||0}"><label>Khi đáo hạn</label><select id="eo">${Object.entries(RO_VN).map(([k,v])=>`<option value="${k}" ${a.rollover===k?'selected':''}>${v}</option>`).join('')}</select>${a.status==='closed'?`<label>Ngày đóng sổ</label><input id="ecl" type="date" value="${a.closedAt||''}"><small>Ngày thực tế sổ được tất toán/rút. Để trống = dùng ngày đáo hạn.</small>`:''}<label>Ghi chú</label><input id="en" value="${esc(a.notes)}"><label>Tag</label>${tagBoxes(a.tags)}<div id="fe2" class="err"></div><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button class="p" onclick="saveEdit('${id}')">Lưu</button></div>`)}
 function saveEdit(id){const g=i=>$('#'+i).value;
- const r=updateAccount(id,{bank:g('eb'),acc:g('ea'),principal:+g('ep'),rate:+g('er'),term:+g('et'),start:g('es'),payType:g('ey'),earlyRate:+g('ee'),rollover:g('eo'),notes:g('en'),tags:getTags()});
+ const r=updateAccount(id,{bank:g('eb'),acc:g('ea'),principal:+g('ep'),rate:+g('er'),term:+g('et'),start:g('es'),payType:g('ey'),earlyRate:+g('ee'),rollover:g('eo'),notes:g('en'),tags:getTags(),closedAt:$('#ecl')?g('ecl'):undefined});
  if(r.errors){$('#fe2').innerHTML=r.errors.map(esc).join('<br>');return}closeDlg();commit()}
 function delDlg(id){const a=S.accounts.find(x=>x.id===id),p=deletePreview(id);
  openDlg(`<h3>Xóa sổ — ${esc(a.bank)}</h3><p>Xóa sổ ${vnd(a.principal)} cùng ${p.n} giao dịch ví liên quan.<br>Số dư ví ${p.eff>=0?'tăng':'giảm'} ${vnd(Math.abs(p.eff))}: ${vnd(balance())} → <b>${vnd(p.after)}</b></p>${a.status==='closed'?'<p class="err">Sổ đã đóng — lịch sử đáo hạn/rút của nó cũng bị xóa.</p>':''}${p.after<0?'<p class="err">Không thể xóa vì số dư ví sẽ bị âm.</p>':''}<small>Chỉ muốn kết thúc sổ mà giữ lịch sử? Dùng Rút trước hạn / Xử lý đáo hạn.</small><div class="row" style="margin-top:14px"><button onclick="closeDlg()">Hủy</button><button ${p.after<0?'disabled':''} style="background:var(--rd);color:#fff;border-color:var(--rd)" onclick="doDel('${id}')">Xóa vĩnh viễn</button></div>`)}
@@ -1810,17 +1771,17 @@ const PAL=[1,2,3,4,5,6,7,8].map(n=>`var(--s${n})`);
 function intByYear(){const t=today(),y0=+t.slice(0,4),r={};[0,1,2].forEach(k=>r[y0+k]=0);
  live().forEach(a=>{const y=a.maturity<t?y0:+a.maturity.slice(0,4);if(y in r)r[y]+=expInterest(a)});
  Object.keys(r).forEach(y=>r[y]=Math.round(r[y]));return r}
-function cfCard(cls=''){const t=today(),m0=t.slice(0,8)+'01',[W,H]=CZ.ic,fs=Math.max(10,Math.min(12,Math.round(W/40))),c=cfg(),N=12,ms=[...Array(N)].map((_,i)=>({k:addMonths(m0,i).slice(0,7),p:0,i:0,d:1e9})),at=d=>ms.find(m=>m.k===(d<t?t:d).slice(0,7));
+function cfCard(cls=''){const t=today(),m0=t.slice(0,8)+'01',[W,H]=CZ.ic,fs=11,c=cfg(),lastM=live().reduce((x,a)=>a.maturity>x?a.maturity:x,t),N=Math.max(12,Math.min(60,(+lastM.slice(0,4)-+t.slice(0,4))*12+(+lastM.slice(5,7)-+t.slice(5,7))+1)),ms=[...Array(N)].map((_,i)=>({k:addMonths(m0,i).slice(0,7),p:0,i:0,d:1e9})),at=d=>ms.find(m=>m.k===(d<t?t:d).slice(0,7));
  live().forEach(a=>{const mt=at(a.maturity);if(!mt)return;mt.p+=a.principal;mt.d=Math.min(mt.d,Math.max(0,days(t,a.maturity)));if(a.payType==='upfront')return;
   if(a.maturity<t)mt.i+=interestDue(a);else if(a.payType==='monthly'){for(let k=1;k<=a.term;k++){const d=addMonths(a.start,k),m=d<t?null:at(d);if(m)m.i+=interest(a.principal,a.rate,days(addMonths(a.start,k-1),d))}}else mt.i+=interestDue(a)});
  let bal=balance();ms.forEach(m=>{bal+=m.p+m.i-(c.expense||0);m.l=bal});
  const Lm=Math.round(fs*3.1),Rm=Math.round(fs*3.7),Tm=fs*1.9,Bm=fs*2.2,step=(W-Lm-Rm)/N,bw=Math.max(5,Math.min(step*.62,34)),mx=Math.max(1,...ms.map(m=>m.p+m.i))*1.14,lo=Math.min(0,...ms.map(m=>m.l)),hi=Math.max(1,...ms.map(m=>m.l))*1.1,
   Y=v=>Tm+(H-Tm-Bm)*(1-v/mx),Y2=v=>Tm+(H-Tm-Bm)*(1-(v-lo)/(hi-lo)),X=i=>Lm+i*step+step/2;let o='';const cc=m=>m.p<=0?'var(--pr)':m.d<=14?'var(--am)':m.d<=60?'var(--ok)':'var(--pr)';
  niceTicks(0,mx,5).forEach(v=>{o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)" stroke-dasharray="3 4"/><text x="${Lm-5}" y="${Y(v)+3}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${fa(v)}</text>`});niceTicks(lo,hi,5).forEach(v2=>{o+=`<text x="${W-Rm+5}" y="${Y2(v2)+3}" font-size="${fs}" style="fill:var(--bl)">${fa(v2)}</text>`})
- ms.forEach((m,i)=>{const x=X(i);o+=`<g><title>${mLab(m.k)}\nGốc đáo hạn: ${vnd(m.p)}\nLãi nhận về: ${vnd(m.i)}\nTổng tiền về: ${vnd(m.p+m.i)}\nDòng tiền khả dụng cuối tháng: ${vnd(m.l)}</title><rect x="${x-bw/2}" y="${Y(m.p)}" width="${bw}" height="${Math.max(0,Y(0)-Y(m.p))}" style="fill:${cc(m)}"/>${m.i>0?`<rect x="${x-bw/2}" y="${Y(m.p+m.i)}" width="${bw}" height="${Math.max(0,Y(m.p)-Y(m.p+m.i))}" style="fill:color-mix(in srgb,${cc(m)} 45%,#000)"/>`:''}${m.p+m.i>=mx/1.14*.12?`<text x="${x}" y="${Y(m.p+m.i)-5}" text-anchor="middle" font-size="${fs}" font-weight="700" style="fill:var(--tx)">${Math.round((m.p+m.i)/1e6)}M</text>`:''}${i%Math.max(1,Math.ceil(fs*3.7/step))?'':`<text x="${x}" y="${H-fs*.5}" text-anchor="middle" font-size="${fs}" style="fill:${i?'var(--mu)':'var(--pr)'}">${mLab(m.k)}</text>`}</g>`});
+ ms.forEach((m,i)=>{const x=X(i);o+=`<g><title>${mLab(m.k)}\nGốc đáo hạn: ${vnd(m.p)}\nLãi nhận về: ${vnd(m.i)}\nTổng tiền về: ${vnd(m.p+m.i)}\nDòng tiền khả dụng cuối tháng: ${vnd(m.l)}</title><rect x="${x-bw/2}" y="${Y(m.p)}" width="${bw}" height="${Math.max(0,Y(0)-Y(m.p))}" style="fill:${cc(m)}"/>${m.i>0?`<rect x="${x-bw/2}" y="${Y(m.p+m.i)}" width="${bw}" height="${Math.max(0,Y(m.p)-Y(m.p+m.i))}" style="fill:color-mix(in srgb,${cc(m)} 45%,#000)"/>`:''}${m.p+m.i>=mx/1.14*.12?`<text x="${x}" y="${Y(m.p+m.i)-5}" text-anchor="middle" font-size="${fs}" font-weight="700" style="fill:var(--tx)">${Math.round((m.p+m.i)/1e6)}M</text>`:''}${(()=>{const lk=Math.max(1,Math.ceil(fs*3.7/step)),mo=+m.k.slice(5,7);return (mo-1)%lk===0||(i===0&&(mo%12)%lk!==0)?'':'x'})()?'':`<text x="${x}" y="${H-fs*.5}" text-anchor="middle" font-size="${fs}" style="fill:${i?'var(--mu)':'var(--pr)'}">${mAx(m.k,i===0)}</text>`}</g>`});
  o+=`<path d="${ms.map((m,i)=>(i?'L':'M')+X(i)+','+Y2(m.l)).join('')}" fill="none" style="stroke:var(--bl)" stroke-width="1.8" stroke-linejoin="round"/>`+ms.map((m,i)=>`<circle cx="${X(i)}" cy="${Y2(m.l)}" r="2.8" style="fill:var(--bl)"/>`).join('');
  const ti2=ms.reduce((x,m)=>x+m.i,0);
- return`<div class="c optc ${cls}"><div class="cfh"><div><b>DỰ KIẾN LÃI DỒN TÍCH &amp; DÒNG TIỀN ĐÁO HẠN HÀNG THÁNG</b> ${ti('Mười hai tháng tới, theo các sổ đang gửi. Mỗi cột = gốc đáo hạn trong tháng (phần dưới) + lãi nhận về (phần tối phía trên). Màu cột: xanh dương = đáo hạn sau hơn 60 ngày, xanh lá = trong 60 ngày, vàng = trong 14 ngày. Lãi nhận về (sổ lãi cuối kỳ nhận khi đáo hạn, sổ trả lãi hàng tháng nhận mỗi tháng, sổ trả lãi trước không có). Đường: dòng tiền khả dụng cuối tháng = số dư ví + gốc và lãi đã nhận lũy kế'+(c.expense>0?' − chi phí thiết yếu hàng tháng':'')+' (trục bên phải, giả định chưa tái đầu tư).')}<small style="display:block;color:var(--mu);font-size:var(--fs-xs)">(MONTHLY ACCRUED INTEREST &amp; MATURITY CASH FLOW)</small></div><div class="cfr"><div class="iyr"><span>${ti('Tổng lãi cả kỳ hạn của tất cả các sổ đang gửi sẽ đáo hạn trong năm đó (ví dụ năm 2027 có 5 sổ đáo hạn thì cộng lãi của 5 sổ). Bấm mũi tên để xem 2 năm kế tiếp.')}Est. Int.</span>${(()=>{const r=intByYear(),ks=Object.keys(r),k0=ks[0],ch=k=>`<span class="iy"><small>${k}</small><b>${r[k]>0?vnd(r[k]):'—'}</b></span>`;return ch(k0)+`<button class="iyx${window._iyo?' on':''}" onclick="window._iyo=!window._iyo;this.classList.toggle('on');this.nextElementSibling.classList.toggle('open')" title="Next 2 years" aria-label="Next 2 years">›</button><span class="iyo${window._iyo?' open':''}">${ks.slice(1).map(ch).join('')}</span>`})()}</div><div class="optl"><span class="lgd"><i style="background:var(--pr)"></i>Gốc (Principal)</span><span class="lgd"><i style="background:color-mix(in srgb,var(--pr) 45%,#000)"></i>Lãi nhận về (Int. received)</span><span class="lgd"><i style="background:var(--ok)"></i>≤ 60 ngày</span><span class="lgd"><i style="background:var(--am)"></i>≤ 14 ngày</span><span class="lgd"><i style="background:var(--bl)"></i>Dòng tiền khả dụng (Available Liquidity)</span></div></div></div><div class="cbox" data-cz="ic"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${o}</svg></div></div>`}
+ return`<div class="c optc ${cls}"><div class="cfh"><div><b>DỰ KIẾN LÃI DỒN TÍCH &amp; DÒNG TIỀN ĐÁO HẠN HÀNG THÁNG</b> ${ti('Từ tháng này đến tháng đáo hạn cuối cùng của các sổ đang gửi (tối thiểu 12 tháng). Mỗi cột = gốc đáo hạn trong tháng (phần dưới) + lãi nhận về (phần tối phía trên). Màu cột: xanh dương = đáo hạn sau hơn 60 ngày, xanh lá = trong 60 ngày, vàng = trong 14 ngày. Lãi nhận về (sổ lãi cuối kỳ nhận khi đáo hạn, sổ trả lãi hàng tháng nhận mỗi tháng, sổ trả lãi trước không có). Đường: dòng tiền khả dụng cuối tháng = số dư ví + gốc và lãi đã nhận lũy kế'+(c.expense>0?' − chi phí thiết yếu hàng tháng':'')+' (trục bên phải, giả định chưa tái đầu tư).')}<small style="display:block;color:var(--mu);font-size:var(--fs-xs)">(MONTHLY ACCRUED INTEREST &amp; MATURITY CASH FLOW)</small></div><div class="cfr"><div class="iyr"><span>${ti('Tổng lãi cả kỳ hạn của tất cả các sổ đang gửi sẽ đáo hạn trong năm đó (ví dụ năm 2027 có 5 sổ đáo hạn thì cộng lãi của 5 sổ). Bấm mũi tên để xem 2 năm kế tiếp.')}Est. Int.</span>${(()=>{const r=intByYear(),ks=Object.keys(r),k0=ks[0],ch=k=>`<span class="iy"><small>${k}</small><b>${r[k]>0?vnd(r[k]):'—'}</b></span>`;return ch(k0)+`<button class="iyx${window._iyo?' on':''}" onclick="window._iyo=!window._iyo;this.classList.toggle('on');this.nextElementSibling.classList.toggle('open')" title="Next 2 years" aria-label="Next 2 years">›</button><span class="iyo${window._iyo?' open':''}">${ks.slice(1).map(ch).join('')}</span>`})()}</div><div class="optl"><span class="lgd"><i style="background:var(--pr)"></i>Gốc (Principal)</span><span class="lgd"><i style="background:color-mix(in srgb,var(--pr) 45%,#000)"></i>Lãi nhận về (Int. received)</span><span class="lgd"><i style="background:var(--ok)"></i>≤ 60 ngày</span><span class="lgd"><i style="background:var(--am)"></i>≤ 14 ngày</span><span class="lgd"><i style="background:var(--bl)"></i>Dòng tiền khả dụng (Available Liquidity)</span></div></div></div><div class="cbox" data-cz="ic"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${o}</svg></div></div>`}
 const brkLo=(base,extra)=>{if(!(extra>0)||base<extra*3)return 0;const st=Math.pow(10,Math.floor(Math.log10(extra)));return Math.max(0,Math.floor((base-extra*.6)/st)*st)};
 const autoLo=v=>{v=v.filter(x=>x>0);if(v.length<2)return 0;const mn=Math.min(...v),mx=Math.max(...v);return mx>mn&&mn>3*(mx-mn)?brkLo(mn,mx-mn):0};
 const zz=(x,y,w)=>`<polygon points="${x-3},${y+4} ${x+w+3},${y-4} ${x+w+3},${y+1} ${x-3},${y+9}" style="fill:var(--card)"/><line x1="${x-3}" y1="${y+4}" x2="${x+w+3}" y2="${y-4}" style="stroke:var(--mu)"/><line x1="${x-3}" y1="${y+9}" x2="${x+w+3}" y2="${y+1}" style="stroke:var(--mu)"/>`;
@@ -1839,7 +1800,7 @@ function optRunway(L,t,c){
  const area=k=>`M${X(0)},${Y(0)}`+pts.map((p,i)=>`L${X(i)},${Y(p[k])}`).join('')+`L${X(N)},${Y(0)}Z`,line=k=>pts.map((p,i)=>(i?'L':'M')+X(i)+','+Y(p[k])).join('');
  let o=`<defs><linearGradient id="og1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bl);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--bl);stop-opacity:.04"/></linearGradient><linearGradient id="og2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ok);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--ok);stop-opacity:.04"/></linearGradient></defs>`;
  niceTicks(0,mx/1.08,4).forEach(v=>{o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)" stroke-dasharray="3 4"/><text x="${Lm-6}" y="${Y(v)+3}" text-anchor="end" font-size="11" style="fill:var(--mu)">${fa(v)}</text>`});
- const st=Math.ceil(N/8);pts.forEach((p,i)=>{if(i%st===0)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="11" style="fill:var(--mu)">${mLab(p.d)}</text>`});
+ const st=Math.ceil(N/8);pts.forEach((p,i)=>{if(i%st===0)o+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="11" style="fill:var(--mu)">${mAx(p.d,i===0)}</text>`});
  o+=`<path d="${area('em')}" fill="url(#og2)"/><path d="${line('em')}" fill="none" style="stroke:var(--ok)" stroke-width="1.5"/><path d="${area('cash')}" fill="url(#og1)"/><path d="${line('cash')}" fill="none" style="stroke:var(--bl)" stroke-width="1.5"/>`;
  if(c.expense>0)o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(c.expense)}" y2="${Y(c.expense)}" style="stroke:var(--mu)" stroke-width="1.5"/>`;
  if(sf)o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${Y(sf)}" y2="${Y(sf)}" style="stroke:var(--am)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${Lm+6}" y="${Y(sf)-14}" font-size="11" style="fill:var(--am)">Ngưỡng an toàn (3 tháng)</text><text x="${Lm+6}" y="${Y(sf)-2}" font-size="11" font-weight="700" style="fill:var(--am)">${vnd(sf)}</text>`;
@@ -2047,15 +2008,15 @@ const vbar=k=>{const o=V[k],g=h=>`<span class="cc">${h}</span>`,b=(on,fn,l,a)=>`
  return`<span class="vt" style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end"><button class="mini ${o.tb?'on':''}" aria-label="Chart options" onclick="V['${k}'].tb=!V['${k}'].tb;render()">⚙</button>${o.tb?`${k==='perf'?g(b(perfMode==='ret',"perfMode='ret';render()",'Performance %')+b(perfMode==='asset',"perfMode='asset';render()",'Assets')):''}${g([['m','Month'],['q','Quarter'],['y','Year']].map(([x,l])=>b(o.s===x,`vS('${k}','${x}')`,l)).join(''))+g(b(0,`vZ('${k}',1.25)`,'＋',' aria-label="Zoom in"')+b(0,`vZ('${k}',0.8)`,'－',' aria-label="Zoom out"'))}`:''}</span>`};
 const cwid=(k,n,pad)=>V[k].z?Math.max(CZ[k][0],Math.round(n*PXB[V[k].s]*V[k].z+pad)):Math.max(200,FW[k]||CZ[k][0]);
 const sbox=(k,W,H,svg)=>`<div class="sbox" data-cz="${k}"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}</svg></div>`;
-const gkey=(mo,s)=>s==='m'?mo:s==='q'?mo.slice(0,4)+'-Q'+(Math.floor((+mo.slice(5,7)-1)/3)+1):mo.slice(0,4),glab=(g,s)=>s==='m'?mLab(g):s==='q'?g.slice(5)+' '+g.slice(2,4):g;
+const gkey=(mo,s)=>s==='m'?mo:s==='q'?mo.slice(0,4)+'-Q'+(Math.floor((+mo.slice(5,7)-1)/3)+1):mo.slice(0,4),glab=(g,s)=>s==='m'?mAx(g):s==='q'?g.slice(5)+' '+g.slice(2,4):g;
 const CZ={perf:[640,250],wf:[640,250],ic:[400,220],dr:[360,110],gk:[300,110],sy:[420,150],sa:[460,250],sb:[460,250]};
-function lineChart(pts,ser,fmt,W,H,lo0){const fs=Math.max(10,Math.min(12,Math.round(Math.min(W,860)/46))),n=pts.length,Ls=ser.filter(q=>!q.r),Rs=ser.filter(q=>q.r),valsL=Ls.flatMap(q=>pts.map(p=>p[q.k])),valsR=Rs.flatMap(q=>pts.map(p=>p[q.k])),lo=lo0>0?lo0:Math.min(0,...valsL),hi=Math.max(...valsL,1e-9)*(lo0>0?1.04:1.1),hiR=Math.max(...valsR,1e-9)*((Rs[0]&&Rs[0].rs)||1.15);
+function lineChart(pts,ser,fmt,W,H,lo0){const fs=11,n=pts.length,Ls=ser.filter(q=>!q.r),Rs=ser.filter(q=>q.r),valsL=Ls.flatMap(q=>pts.map(p=>p[q.k])),valsR=Rs.flatMap(q=>pts.map(p=>p[q.k])),lo=lo0>0?lo0:Math.min(0,...valsL),hi=Math.max(...valsL,1e-9)*(lo0>0?1.04:1.1),hiR=Math.max(...valsR,1e-9)*((Rs[0]&&Rs[0].rs)||1.15);
  const lastTxt=ser.map(q=>fmt(pts[n-1][q.k])),cw=t=>t.length*fs*.62,L=Math.round(Math.max(...valsL.map(v=>cw(fmt(v))),cw('0000'))+10),Rp=26,Rt=Rs.length?Math.round(Math.max(...[0,1,2,3,4].map(i=>cw(fmt(hiR*i/4))))+12):0,R=Rp+Rt,T=fs*1.6,B=fs*2.4;
  const X=i=>L+i*(W-L-R)/(n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),YR=v=>T+(H-T-B)*(1-v/hiR),yy=(q,v)=>q.r?YR(v):Y(v);let g='',x='',pa='';
  niceTicks(lo,hi,4).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(v)+fs*.35}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${fmt===fm?fa(v):fmt(v)}</text>`});
  if(Rs.length)for(let i=0;i<=4;i++){const v=hiR*i/4;g+=`<text x="${W-R+6}" y="${YR(v)+fs*.35}" font-size="${fs}" fill="${Rs[0].c}">${fmt(v)}</text>`}
  if(lo0>0)g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" style="stroke:var(--mu)"/>${zz(L-7,H-B-18,14)}`;
- const sk=Math.ceil(n/Math.max(3,Math.floor((W-L-R)/(fs*5))));pts.forEach((p,i)=>{if(i%sk===0||i===n-1)x+=`<text x="${X(i)}" y="${H-fs*.6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${p.label}</text>`});
+ const sk=Math.ceil(n/Math.max(3,Math.floor((W-L-R)/(fs*5))));pts.forEach((p,i)=>{const isM=p.d&&/^[A-Z][a-z]{2} \d\d$/.test(p.label),mo=isM?+p.d.slice(5,7):0;if(isM?((mo-1)%sk===0&&!(i===n-1&&n>1&&pts[i-1].label===p.label)):(i%sk===0||i===n-1))x+=`<text x="${X(i)}" y="${H-fs*.6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${isM?mAx(p.d,i===0):p.label}</text>`});
  const defs=ser.filter(q=>q.area).map(q=>`<linearGradient id="ga${q.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${q.c}" stop-opacity=".35"/><stop offset="1" stop-color="${q.c}" stop-opacity="0"/></linearGradient>`).join('');
  ser.forEach(q=>{const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${yy(q,p[q.k]).toFixed(1)}`).join('');if(q.area)pa+=`<path d="${d}L${X(n-1)},${Y(lo)}L${X(0)},${Y(lo)}Z" fill="url(#ga${q.k})"/>`;
   pa+=`<path d="${d}" fill="none" stroke="${q.c}" stroke-width="${q.area?2.1:1.5}" ${q.dash?'stroke-dasharray="5 4"':''}/><circle cx="${X(n-1)}" cy="${yy(q,pts[n-1][q.k])}" r="${q.area?4.5:3.5}" fill="${q.c}" stroke="#fff"/>`});
@@ -2073,17 +2034,17 @@ function perfCard(cls=''){const pts0=perfPts(),sc=V.perf.s,pts=(sc==='m'?pts0:pt
 function wfData(){const t=today(),L=live(),P=L.reduce((x,a)=>x+a.principal,0),est=[],mx=L.reduce((m,a)=>a.maturity>m?a.maturity:m,t),N=Math.max(12,Math.min(60,Math.ceil(days(t,mx)/30)+1));
  for(let i=0;i<N;i++){const m0=t.slice(0,8)+'01',ms=i?addMonths(m0,i):t,me=addMonths(m0,i+1);let v=0;
   L.forEach(a=>{if(a.payType==='upfront')return;if(a.status==='matured')return;const s=a.start>ms?a.start:ms,e=a.maturity<me?a.maturity:me;if(e>s)v+=a.principal*a.rate/100*days(s,e)/365});
-  est.push({k:ms.slice(0,7),m:mLab(ms),v:Math.round(v)})}
+  est.push({k:ms.slice(0,7),m:mAx(ms,i===0),v:Math.round(v)})}
  const accE=Math.round(L.reduce((x,a)=>x+accruedI(a),0));if(accE>0)est.unshift({k:t.slice(0,7),m:'Accr.',v:accE,acc:1});
  while(est.length>12&&!est[est.length-1].v)est.pop();while(est.length&&!est[est.length-1].v&&est.length<=12)est.pop();
  const sc=V.wf.s;if(sc==='m')return{P,est};const g=[];est.forEach(e=>{if(e.acc){g.push({g:'acc',k:e.k,m:e.m,v:e.v,acc:1});return}const k=gkey(e.k,sc),l=g[g.length-1];if(l&&l.g===k)l.v+=e.v;else g.push({g:k,k,m:glab(k,sc),v:e.v})});return{P,est:g}}
-function wfCard(cls=''){const{P,est}=wfData(),E=est.reduce((x,e)=>x+e.v,0),tot=P+E,[W0,H]=CZ.wf,W=cwid('wf',est.length+2,80),fs=Math.max(10,Math.min(12,Math.round(W/52))),lo=brkLo(P,E),hi=lo>0?tot+E*.15:tot*1.1,wTk=niceTicks(lo,hi,5);
+function wfCard(cls=''){const{P,est}=wfData(),E=est.reduce((x,e)=>x+e.v,0),tot=P+E,[W0,H]=CZ.wf,W=cwid('wf',est.length+2,80),fs=11,lo=brkLo(P,E),hi=lo>0?tot+E*.15:tot*1.1,wTk=niceTicks(lo,hi,5);
  const head=`<div class="row" style="flex-wrap:wrap"><div>${gsw()} ${ti('Each faded bar = interest EARNED within that period only (from today), accumulating up to the Total bar. Unlike the maturity cash-flow chart, which shows the full-term interest of deposits maturing in the period.')}</div>${vbar('wf')}</div>`;
  if(!tot)return`<div class="c ${cls}">${head}<p><small>No data yet.</small></p></div>`;
  const N=est.length+2,Lm=Math.round(fs*3.2),Bm=fs*2.4,Tm=fs*2,step=(W-Lm-2)/N,bw=Math.min(step*.72,96),Y=v=>Tm+(H-Tm-Bm)*(1-(v-lo)/(hi-lo)),X=i=>Lm+i*step+(step-bw)/2;let o='',run=0,i=0;
  wTk.forEach(v=>{o+=`<line x1="${Lm}" x2="${W-2}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--bd)" stroke-dasharray="3 4"/><text x="${Lm-6}" y="${Y(v)+3}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${fa(v)}</text>`});
  
- const crowded=step<fs*4.6,lk=Math.max(1,Math.ceil(fs*3.7/step)),bar=(lab,a,b,fill,op,dash,tip,txt,off)=>{const ix=i,x=X(i++),lbl=ix%lk===0&&(N-1-ix>=lk||ix===0)?lab:'';return`<g><title>${esc(tip)}</title><rect x="${x}" y="${Y(b)}" width="${bw}" height="${Math.max(1,Y(a)-Y(b))}" style="fill:${fill};opacity:${op}"/><text x="${x+bw/2}" y="${Y(b)-5-(off||0)}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:var(--tx)">${txt}</text><text x="${x+bw/2}" y="${H-fs*.6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${lbl}</text></g>`};
+ const crowded=step<fs*4.6,lk=Math.max(1,Math.ceil(fs*3.7/step)),bar=(lab,a,b,fill,op,dash,tip,txt,off)=>{const ix=i,x=X(i++),mi=MON.indexOf(String(lab).slice(0,3)),isM=mi>=0&&/^[A-Z][a-z]{2}( ’\d\d)?$/.test(lab),lbl=(isM?mi%lk===0&&N-1-ix>=lk:ix%lk===0&&(N-1-ix>=lk||ix===0))?lab:'';return`<g><title>${esc(tip)}</title><rect x="${x}" y="${Y(b)}" width="${bw}" height="${Math.max(1,Y(a)-Y(b))}" style="fill:${fill};opacity:${op}"/><text x="${x+bw/2}" y="${Y(b)-5-(off||0)}" text-anchor="middle" font-size="${fs}" font-weight="600" style="fill:var(--tx)">${txt}</text><text x="${x+bw/2}" y="${H-fs*.6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${lbl}</text></g>`};
  const con=()=>`<line x1="${X(i-1)+bw}" x2="${X(i)}" y1="${Y(run)}" y2="${Y(run)}" style="stroke:var(--mu)" stroke-dasharray="2 3"/>`;
  o+=bar('Base',lo,P,'var(--pr)',1,0,'Total active principal: '+vnd(P),fm(P),1);run=P;
  est.forEach((e,ei)=>{o+=con();o+=bar(e.m,run,run+e.v,'var(--pr)',.3,1,(e.acc?`Accrued to date: ${vnd(e.v)} (interest earned, not yet received in wallet)`:`Expected interest ${e.m} (from today onward): ${vnd(e.v)} (estimate)`),e.v?'+'+fm(e.v):'',crowded&&(est.length-1-ei)%2===0?fs+3:0);run+=e.v});
@@ -2123,7 +2084,7 @@ function ratePts(){const inc=cfg().income,t=today(),dts=[...S.txs.filter(x=>x.ty
 function extHeat(){const inc=cfg().income,t=today(),cm=cycOf(t),dts=S.txs.filter(x=>x.type==='deposit'||x.type==='other_income').map(x=>x.date);if(!dts.length)return null;
  const m0=cycOf(dts.reduce((m,d)=>d<m?d:m,t)),val={};for(let k=0;;k++){const mo=addMonths(m0+'-01',k).slice(0,7);if(mo>cm)break;val[mo]=extIn(mo)}
  const y0=+m0.slice(0,4),y1=+cm.slice(0,4),yrs=[];for(let y=y0;y<=y1;y++)yrs.push(y);const [W,H]=CZ.rate,mx=Math.max(1,...Object.values(val)),tot=Object.values(val).reduce((a,v)=>a+v,0),n=Object.keys(val).length;
- const fs=Math.max(10,Math.min(12,Math.round(W/60))),Lm=Math.round(fs*2.8),Tm=fs*2,cw=(W-Lm-2)/12,ch=Math.min((H-Tm-6)/yrs.length,Math.max(44,fs*4),70),cf=Math.max(8,Math.min(fs,cw/3.6)),cs=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?Math.round(v/1e6)+'M':fm(v);let o='';
+ const fs=11,Lm=Math.round(fs*2.8),Tm=fs*2,cw=(W-Lm-2)/12,ch=Math.min((H-Tm-6)/yrs.length,Math.max(44,fs*4),70),cf=Math.max(8,Math.min(fs,cw/3.6)),cs=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?Math.round(v/1e6)+'M':fm(v);let o='';
  for(let c=0;c<12;c++)o+=`<text x="${Lm+c*cw+cw/2}" y="${Tm-8}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${MON[c]}</text>`;
  yrs.forEach((y,r)=>{o+=`<text x="${Lm-8}" y="${Tm+r*ch+ch/2+4}" text-anchor="end" font-size="${fs}" font-weight="600" style="fill:var(--mu)">${y}</text>`;
   for(let c=0;c<12;c++){const k=y+'-'+String(c+1).padStart(2,'0'),has=k in val,v=val[k]||0,x=Lm+c*cw+2,yy=Tm+r*ch+2,w=cw-4,h=ch-4,it=v?Math.max(.2,v/mx):0,dark=it>.55;
@@ -2169,47 +2130,36 @@ function baseInc(ym){
  let s1=0;try{s1=bxIncS(ym,'s1')}catch(e){}if(s1>0)return{v:s1,src:'Budget tab (salary income)'};
  const c=cfg().income;return c>0?{v:c,src:'Settings (monthly income)'}:{v:0,src:''}}
 function totInc(ym){let i=0;try{i=bxInc(ym)}catch(e){}if(i>0)return i;const a=payActO(ym);if(a&&Object.keys(a).length){const n=payTot(a).net;if(n>0)return n}return baseInc(ym).v}
-function srYear(t){const cm=cycOf(t),y=cm.slice(0,4),m1=+cm.slice(5),rows=[];let cs=0,ci=0,cb=0;
+function srYear(t,yr){const cm=cycOf(t),cy=cm.slice(0,4),y=yr?String(yr):cy,m1=y===cy?+cm.slice(5):(y<cy?12:0),rows=[];let cs=0,ci=0,cb=0;
  for(let m=1;m<=m1;m++){const ym=y+'-'+pd(m),sv=extIn(ym),i=totInc(ym),b=baseInc(ym).v;cs+=sv;ci+=i;cb+=b;rows.push({ym,sv,i,cs,ci})}
  return{y,m1,rows,cs,ci,cb,rate:ci>0?cs/ci*100:null,brate:cb>0?cs/cb*100:null}}
 function srDlg(){openDlg(`<h3>Savings rate target</h3><small>Share of total income you aim to save each year. Used by the Total savings rate card on the Dashboard.</small><label>Target savings rate (% of total income)</label><input id="sr_t" type="number" min="1" max="90" step="0.5" value="${srTgt()}"><div id="sr_e" class="err"></div><div class="row" style="margin-top:14px"><span></span><span style="display:flex;gap:8px"><button onclick="closeDlg()">Cancel</button><button class="p" onclick="srSave()">Save</button></span></div>`)}
 function srSave(){const v=+$('#sr_t').value;if(!(v>0&&v<=90))return void($('#sr_e').textContent='Enter a value between 1 and 90.');S.settings={...(S.settings||{}),saveTarget:v};closeDlg();commit()}
-function glChart(W,H,tp,ap,xmax,ymin,ymax,gL,aL,col,xl,xr,dc){
- const fs=Math.max(10,Math.min(12,Math.round(W/34))),Lm=4,Rm=Math.round(fs*8.1),Tm=fs*1.3,Bm=fs*2,pw=W-Lm-Rm,X=v=>Lm+pw*v/xmax,Y=v=>Tm+(H-Tm-Bm)*(1-(v-ymin)/Math.max(1,ymax-ymin)),P=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(''),
-  e=ap[ap.length-1],g=tp[tp.length-1],gx=X(g[0]),ex=X(e[0]),gy=Y(g[1]),ey=Y(e[1]),base=H-Bm,
-  yAt=xv=>{for(let i=1;i<tp.length;i++)if(xv<=tp[i][0]||i===tp.length-1){const a=tp[i-1],b=tp[i],u=b[0]===a[0]?1:Math.max(0,Math.min(1,(xv-a[0])/(b[0]-a[0])));return Y(a[1]+(b[1]-a[1])*u)}return gy};
- let o=`<line x1="${Lm}" x2="${Lm+pw}" y1="${base}" y2="${base}" style="stroke:var(--bd)"/>`+
-  `<path d="${P(ap)}L${ex.toFixed(1)},${base}L${X(ap[0][0]).toFixed(1)},${base}Z" style="fill:${col}" fill-opacity=".12"/>`+
-  `<path d="${P(tp)}" fill="none" style="stroke:var(--mu)" stroke-width="1.6" stroke-dasharray="5 4"/>`+
-  `<path d="${P(ap)}" fill="none" style="stroke:${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`+
-  `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.6" style="fill:${dc||col};stroke:var(--card)" stroke-width="1.5"/>`;
- const sameX=Math.abs(gx-ex)<fs*2,hl='style="stroke:var(--card);stroke-width:3px;paint-order:stroke"';let ty=gy+fs*.35,ay=ey+fs*.35,ax=ex+8,an='start';
- if(sameX){if(gy<=ey){ty=Math.min(gy,ey-fs*1.3)+fs*.35}else{ay=Math.min(ey,gy-fs*1.3)+fs*.35}}
- else{const d=yAt(e[0]);if(Math.abs(d-ey)<fs*1.7){ay=ey>=d?ey+fs*1.6:ey-fs*.9}if(ex+8+fs*8>W){ax=ex-8;an='end'}}
- o+=`<text x="${(gx+8).toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" font-weight="700" ${hl} style="fill:var(--mu)">${gL}</text><text x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" text-anchor="${an}" font-size="${fs}" font-weight="700" ${hl} style="fill:${col}">${aL}</text>`+
-  `<text x="${Lm}" y="${H-fs*.45}" font-size="${fs}" style="fill:var(--mu)">${xl}</text><text x="${Lm+pw}" y="${H-fs*.45}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${xr}</text>`;
- return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${o}</svg>`}
-function srCard(){const t=today(),Y=srYear(t);if(!(Y.ci>0))return'';
+
+window._sry=null;
+function srGo(d){const cy=+cycOf(today()).slice(0,4);let y=(window._sry||cy)+d;if(d===0)y=cy;window._sry=y===cy?null:y;render()}
+function srNav(y){const cy=+cycOf(today()).slice(0,4);return`<span class="yn"><button onclick="srGo(-1)" aria-label="Previous year">◀</button><b>${y}</b><button onclick="srGo(1)" aria-label="Next year">▶</button>${+y!==cy?'<button onclick="srGo(0)">This year</button>':''}</span>`}
+function srCard(){const t=today(),yr=window._sry,Y=srYear(t,yr);if(!(Y.ci>0)){if(!yr)return'';return`<div class="c a-sv" style="height:auto!important"><div class="irh"><div class="irhl"><div class="irt">Income savings report ${srNav(Y.y)}</div><div class="irs">No income or savings recorded for ${Y.y}.</div></div></div></div>`}
  const tg=srTgt(),r=Y.rate,pi=Y.ci/Y.m1*12,tY=pi*tg/100,ach=tY>0?Y.cs/tY*100:0,left=12-Y.m1,need=left>0?(tY-Y.cs)/left:null,st=r>=tg?'ok':r>=tg*.8?'am':'rd',pace=Y.cs/Y.m1*12,
   tip='Total savings rate = money saved this year ÷ total income actually received this year.\nSaved (year to date): '+vnd(Y.cs)+' — external money added each pay period (wallet “Deposit” and “Other income”).\nTotal income (year to date): '+vnd(Y.ci)+' — Budget tab income (all sources), else actual Net Pay from the Payroll tab, else the base income as an estimate.\nBase savings rate (year to date): '+(Y.brate==null?'—':Y.brate.toFixed(1)+'%')+' = saved ÷ base income '+vnd(Y.cb)+'.\nTarget: '+tg+'% of total income (gear icon to change). Annual target = '+tg+'% × projected income for the year ('+vnd(pi)+').\nLeft chart: each bar is 100% of that month’s income, split into saved and not saved (spending & other). Right chart: cumulative savings vs the plan (target pace).';
  const [W1,H1]=CZ.sa,[W2,H2]=CZ.sb,fs=11;
  /* left: 100% stacked monthly bars */
  const L1=42,R1=6,T1=12,B1=24,pw1=W1-L1-R1,ph1=H1-T1-B1,sw=pw1/12,bw=Math.min(sw*.64,38),Y1=v=>T1+ph1*(1-v/100),lk1=Math.max(1,Math.ceil(fs*3.7/sw));
- let o1='';for(const v of [0,25,50,75,100])o1+=`<line x1="${L1}" x2="${W1-R1}" y1="${Y1(v)}" y2="${Y1(v)}" style="stroke:var(--bd)" stroke-opacity="${v?.6:1}"/><text x="${L1-6}" y="${Y1(v)+4}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${v}%</text>`;
+ let o1='';for(const v of [0,25,50,75,100])o1+=`<line x1="${L1}" x2="${W1-R1}" y1="${Y1(v)}" y2="${Y1(v)}" style="stroke:var(--bd)" ${v?'stroke-dasharray="3 4"':''}/><text x="${L1-6}" y="${Y1(v)+4}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${v}%</text>`;
  for(let m=1;m<=12;m++){const cx=L1+sw*(m-.5),x=cx-bw/2,q=Y.rows[m-1];
   o1+=`<rect x="${x.toFixed(1)}" y="${T1}" width="${bw.toFixed(1)}" height="${ph1}" style="fill:var(--card2)"/>`;
   if(q&&q.i>0){const p=Math.max(0,Math.min(100,q.sv/q.i*100)),sp=100-p,hs=ph1*p/100,hp=ph1-hs,tt=`${mLab(q.ym)}\nSaved: ${vnd(q.sv)} (${p.toFixed(1)}%)\nNot saved (spending & other): ${vnd(Math.max(0,q.i-q.sv))} (${sp.toFixed(1)}%)\nIncome: ${vnd(q.i)}`;
    o1+=`<g><title>${esc(tt)}</title>`+(hp>0?`<rect x="${x.toFixed(1)}" y="${T1}" width="${bw.toFixed(1)}" height="${hp.toFixed(1)}" style="fill:var(--rd)" fill-opacity=".72"/>`:'')+(hs>0?`<rect x="${x.toFixed(1)}" y="${(T1+hp).toFixed(1)}" width="${bw.toFixed(1)}" height="${hs.toFixed(1)}" style="fill:var(--ok)" fill-opacity=".88"/>`:'');
    const lab=(h,y0,v,a,c)=>h>=24?`<text x="${cx.toFixed(1)}" y="${(y0+h/2+(h>=40?-1:4)).toFixed(1)}" text-anchor="middle" font-size="${bw<26?10:fs}" font-weight="700" style="fill:#fff">${Math.round(v)}%</text>`+(h>=40&&bw>=26?`<text x="${cx.toFixed(1)}" y="${(y0+h/2+12).toFixed(1)}" text-anchor="middle" font-size="9.5" style="fill:#fff" fill-opacity=".85">${fm(a)}</text>`:''):'';
    o1+=lab(hp,T1,sp,Math.max(0,q.i-q.sv))+lab(hs,T1+hp,p,q.sv)+'</g>'}
-  if((m-1)%lk1===0)o1+=`<text x="${cx.toFixed(1)}" y="${H1-6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${mLab(Y.y+'-'+pd(m)+'-01')}</text>`}
+  if((m-1)%lk1===0)o1+=`<text x="${cx.toFixed(1)}" y="${H1-6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${mAx(Y.y+'-'+pd(m)+'-01')}</text>`}
  o1+=`<line x1="${L1}" x2="${W1-R1}" y1="${Y1(tg).toFixed(1)}" y2="${Y1(tg).toFixed(1)}" style="stroke:var(--am)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${W1-R1-4}" y="${(Y1(tg)-5).toFixed(1)}" text-anchor="end" font-size="${fs}" font-weight="700" style="fill:var(--am);stroke:var(--card);stroke-width:3px;paint-order:stroke">Target ${tg}%</text>`;
  /* right: cumulative vs plan */
  const ap=[[0,0]],tp=[[0,0]];Y.rows.forEach((q,i)=>ap.push([i+1,q.cs]));for(let m=1;m<=12;m++)tp.push([m,(m<=Y.m1?Y.rows[m-1].ci:Y.ci/Y.m1*m)*tg/100]);
  const mx=Math.max(tp[12][1],Y.cs,1),stp=(()=>{const e=Math.pow(10,Math.floor(Math.log10(mx/4))),n=mx/4/e;return(n<=1?1:n<=2?2:n<=5?5:10)*e})(),top=Math.ceil(mx*1.12/stp)*stp,
   L2=54,R2=26,T2=34,B2=24,pw2=W2-L2-R2,ph2=H2-T2-B2,X2=v=>L2+pw2*v/12,Y2=v=>T2+ph2*(1-v/top),lk2=Math.max(1,Math.ceil(fs*3.7/(pw2/12))),P2=a=>a.map((p,i)=>(i?'L':'M')+X2(p[0]).toFixed(1)+','+Y2(p[1]).toFixed(1)).join('');
- let o2='';for(let v=0;v<=top+1;v+=stp)o2+=`<line x1="${L2}" x2="${W2-R2}" y1="${Y2(v).toFixed(1)}" y2="${Y2(v).toFixed(1)}" style="stroke:var(--bd)" stroke-opacity="${v?.6:1}"/><text x="${L2-6}" y="${(Y2(v)+4).toFixed(1)}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${fa(v)}</text>`;
- for(let m=1;m<=12;m++)if((m-1)%lk2===0)o2+=`<text x="${X2(m).toFixed(1)}" y="${H2-6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${mLab(Y.y+'-'+pd(m)+'-01')}</text>`;
+ let o2='';for(let v=0;v<=top+1;v+=stp)o2+=`<line x1="${L2}" x2="${W2-R2}" y1="${Y2(v).toFixed(1)}" y2="${Y2(v).toFixed(1)}" style="stroke:var(--bd)" ${v?'stroke-dasharray="3 4"':''}/><text x="${L2-6}" y="${(Y2(v)+4).toFixed(1)}" text-anchor="end" font-size="${fs}" style="fill:var(--mu)">${fa(v)}</text>`;
+ for(let m=1;m<=12;m++)if((m-1)%lk2===0)o2+=`<text x="${X2(m).toFixed(1)}" y="${H2-6}" text-anchor="middle" font-size="${fs}" style="fill:var(--mu)">${mAx(Y.y+'-'+pd(m)+'-01')}</text>`;
  const e=ap[ap.length-1],ex=X2(e[0]),ey=Y2(e[1]),diff=Y.cs-tp[Y.m1][1];
  o2+=`<path d="${P2(ap)}L${ex.toFixed(1)},${Y2(0)}L${X2(0)},${Y2(0)}Z" style="fill:var(--ok)" fill-opacity=".14"/><path d="${P2(tp)}" fill="none" style="stroke:var(--am)" stroke-width="1.5" stroke-dasharray="6 4"/>`+tp.slice(1).map(p=>`<circle cx="${X2(p[0]).toFixed(1)}" cy="${Y2(p[1]).toFixed(1)}" r="3.4" style="fill:var(--am);stroke:var(--card)" stroke-width="1.4"><title>${esc(mLab(Y.y+'-'+pd(p[0])+'-01')+'\nPlan: '+vnd(p[1]))}</title></circle>`).join('')+
   `<path d="${P2(ap)}" fill="none" style="stroke:var(--ok)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>`+ap.slice(1).map((p,i)=>`<circle cx="${X2(p[0]).toFixed(1)}" cy="${Y2(p[1]).toFixed(1)}" r="${i===ap.length-2?5.2:3.6}" style="fill:var(--ok);stroke:var(--card)" stroke-width="1.6"><title>${esc(mLab(Y.rows[i].ym+'-01')+'\nSaved to date: '+vnd(p[1])+'\nPlan: '+vnd(tp[p[0]][1]))}</title></circle>`).join('');
@@ -2217,7 +2167,7 @@ function srCard(){const t=today(),Y=srYear(t);if(!(Y.ci>0))return'';
  o2+=`<text x="${X2(mid).toFixed(1)}" y="${(Y2(tp[mid][1])+(aboveP?-10:18)).toFixed(1)}" font-size="${fs}" font-weight="700" text-anchor="middle" style="fill:var(--am);stroke:var(--card);stroke-width:3px;paint-order:stroke">Plan</text><text x="${X2(mid).toFixed(1)}" y="${(Y2(ap[mid][1])+(aboveP?18:-10)).toFixed(1)}" font-size="${fs}" font-weight="700" text-anchor="middle" style="fill:var(--ok);stroke:var(--card);stroke-width:3px;paint-order:stroke">Actual</text>`+
   `<text x="${(W2-R2).toFixed(1)}" y="14" text-anchor="end" font-size="17" font-weight="800" style="fill:var(--ok)">${fm(Y.cs)}</text><text x="${(W2-R2).toFixed(1)}" y="28" text-anchor="end" font-size="${fs}" font-weight="600" style="fill:${diff>=0?'var(--ok)':'var(--rd)'}">${diff>=0?'+':'−'}${fm(Math.abs(diff))} ${diff>=0?'above':'below'} plan</text>`;
  const box=(l,v,sub,c)=>`<div class="irb"><small>${l}</small><b${c?` style="color:var(--${c})"`:''}>${v}</b>${sub?`<span>${sub}</span>`:''}</div>`;
- return`<div class="c a-sv"><div class="irh"><div class="irhl"><div class="irt">Income savings report ${ti(tip)}</div><div class="irs">Monthly savings share of income and cumulative savings vs plan · ${Y.y}</div></div><div class="irbs">${box('Savings rate',r.toFixed(1)+'%','Base '+(Y.brate==null?'—':Y.brate.toFixed(1)+'%'),st)}${box('Annual target',fm(tY),tg+'% of income')}${box('Achieved',fm(Y.cs),ach.toFixed(0)+'% of target',ach>=100?'ok':ach>=80?'am':'rd')}<button class="kbt" onclick="srDlg()" title="Set target" aria-label="Set target">⚙</button></div></div>`+
+ return`<div class="c a-sv"><div class="irh"><div class="irhl"><div class="irt">Income savings report ${ti(tip)} ${srNav(Y.y)}</div><div class="irs">Monthly savings share of income and cumulative savings vs plan · ${Y.y}</div></div><div class="irbs">${box('Savings rate',r.toFixed(1)+'%','Base '+(Y.brate==null?'—':Y.brate.toFixed(1)+'%'),st)}${box('Annual target',fm(tY),tg+'% of income')}${box('Achieved',fm(Y.cs),ach.toFixed(0)+'% of target',ach>=100?'ok':ach>=80?'am':'rd')}<button class="kbt" onclick="srDlg()" title="Set target" aria-label="Set target">⚙</button></div></div>`+
   `<div class="irc"><div class="irp"><div class="irct">Monthly savings vs spending</div><div class="ircs">Each bar = 100% of that month’s income</div><div class="cbox" data-cz="sa"><svg viewBox="0 0 ${W1} ${H1}">${o1}</svg></div></div><div class="irp"><div class="irct">Cumulative savings in the year</div><div class="ircs">Progress vs plan (target pace)</div><div class="cbox" data-cz="sb"><svg viewBox="0 0 ${W2} ${H2}">${o2}</svg></div></div></div>`+
   `<div class="irf"><span class="irl"><i style="background:var(--ok)"></i>Saved</span><span class="irl"><i style="background:var(--rd);opacity:.72"></i>Not saved (spending &amp; other)</span><span class="irl"><i class="dsh"></i>Plan / target</span><span class="irl"><i class="dot" style="background:var(--ok)"></i>Actual cumulative</span><span class="irsp"></span><span>${left>0?(need>0?`Need ~<b>${fm(need)}</b>/mo for the next ${left} month${left>1?'s':''} to hit the target`:'Target already covered at current income'):(Y.cs>=tY?'Target reached':`Short of target by <b>${fm(Math.max(0,tY-Y.cs))}</b>`)} · On pace: <b>${fm(pace)}</b> by ${mLab(Y.y+'-12-01')}</span></div></div>`}
 
@@ -2300,7 +2250,8 @@ function bxE(ym,id){const k='e'+ym+id;if(k in BC)return BC[k];BC[k]=0;const g=bx
 function bxT(ym){const g=bxD();let p=0,e=0,a=0,ci=0,sv=0;bxItems().forEach(x=>{p+=bxInh(g.plan,ym,x.id);e+=bxE(ym,x.id);a+=bxA(ym,x.id);ci+=bxCI(ym,x.id)});g.mv.forEach(m=>{if(m.ym===ym&&m.to==='save')sv+=+m.amt||0});let x=0,sa=0,px=0,ps=0;g.cats.forEach(c=>{const ct=bxCT(c,ym);if(c.sv){sa+=ct.a;ps+=ct.p}else{x+=ct.a;px+=ct.p}});const inc=bxInc(ym);return{inc,p,e,a,ci,sv,x,sa,px,ps,has:bxHas(ym),d:inc-p,left:e-a}}
 function bxCT(c,ym){const g=bxD();let p=0,e=0,a=0;c.it.forEach(x=>{p+=bxInh(g.plan,ym,x.id);e+=bxE(ym,x.id);a+=bxA(ym,x.id)});return{p,e,a}}
 function bxMaxI(ym,val,ev,isA){const r=v=>Math.max(5e5,Math.ceil(v/1e5)*1e5);return isA?r(Math.max(ev*1.25,val*1.1)):r(Math.max(val*1.5,bxInc(ym)*.15*1.5,4.5e6))}
-function bxSlEnd(){repo.save(S)}
+function bxSlEnd(){repo.save(S);bxPatch()}
+let _bxT=0,_bxR=0;function bxPatchL(){if(_bxR)return;_bxR=requestAnimationFrame(()=>{_bxR=0;if(performance.now()-_bxT<90){bxPatchL();return}_bxT=performance.now();bxPatch()})}
 function bxSumH(ym){const t=bxT(ym),pc=(n,d)=>d>0?Math.round(n/d*100)+'%':'—',sg=v=>(v<0?'−':'')+vnd(Math.abs(v));
  const st=(l,v,sub,col,tip)=>`<div class="bxst"><small>${l}${ti(tip)}</small><b class="cu"${col?` style="color:${col}"`:''}>${v}</b>${sub?`<em>${sub}</em>`:'<em>&nbsp;</em>'}</div>`;
  if(bxMode==='p')return st('Thu nhập tháng',vnd(t.inc),'')+st('Tổng phân bổ dự kiến',vnd(t.p),pc(t.p,t.inc)+' thu nhập')+st('Chênh lệch (Thu nhập − Phân bổ)',sg(t.d),t.d<0?'Thâm hụt: phân bổ vượt thu nhập':t.d>0?'Còn chưa phân bổ':'Cân bằng',bxCl(t.d))+st('Tỷ lệ dư / thâm hụt',t.inc>0?Math.round(t.d/t.inc*100)+'%':'—','trên thu nhập',bxCl(t.d));
@@ -2337,7 +2288,7 @@ function bxMonth(){const ym=bxYM(),g=bxD(),tot=bxT(ym),mv2=g.mv.filter(m=>m.ym==
  ${mv2.length?`<div class="c"><b>Điều chuyển phần dư tháng ${bxM}/${bxY}</b>${mv2.map(m=>`<div class="bxmv"><span>${esc(nm(m.from))} → <b>${esc(nm(m.to))}</b></span><b>${vnd(m.amt)}</b><button class="bxe" onclick="bxMvDel('${m.id}')" title="Hoàn tác">✕</button></div>`).join('')}</div>`:''}`}
 function bxSet(id,v){const g=bxD(),ym=bxYM();v=Math.max(0,Math.round(+v||0));if(bxMode==='p')(g.plan[ym]=g.plan[ym]||{})[id]=v;else(g.act[ym]=g.act[ym]||{})[id]=v}
 function bxPatch(){BC={};const ym=bxYM(),g=bxD(),s=$('#bxsum'),b=$('#bxbar'),tot=bxT(ym);if(s)s.innerHTML=bxSumH(ym);{const a=$('#bxgg'),d=$('#bxdn');if(a)a.innerHTML=bxGaugeH(ym);if(d&&!bxDnBusy){bxDnBusy=1;setTimeout(()=>{bxDnBusy=0;const dd=$('#bxdn');if(dd)dd.innerHTML=bxDonutH(bxYM())},220)}}if(b)b.innerHTML=bxBarH(ym);g.cats.forEach(c=>{const ct=bxCT(c,ym),el=$('#bxt_'+c.id),pe=$('#bxp_'+c.id);if(el){el._an=(el._an||0)+1;el.innerHTML=bxCatAmt(ct)}if(pe)pe.textContent=bxShare(ct,tot)});bxItems().forEach(i=>{const m=$('#bxm_'+i.id);if(m)m.innerHTML=bxInfo(ym,i.id)})}
-function bxSl(id,el){bxSet(id,el.value);if(bxMode==='a'){const v=+el.value,e=+el.dataset.e;el.classList.toggle('over',v>e);el.classList.toggle('warn',e>0&&v<=e&&v>=e*.85)}el.style.setProperty('--p',(el.value/el.max*100)+'%');const n=el.closest('.bxr').querySelector('.bxn');if(n)n.value=fN(el.value);bxPatch()}
+function bxSl(id,el){bxSet(id,el.value);if(bxMode==='a'){const v=+el.value,e=+el.dataset.e;el.classList.toggle('over',v>e);el.classList.toggle('warn',e>0&&v<=e&&v>=e*.85)}el.style.setProperty('--p',(el.value/el.max*100)+'%');const n=el.closest('.bxr').querySelector('.bxn');if(n)n.value=fN(el.value);bxPatchL()}
 function bxNum(id,el){const ym=bxYM(),g=bxD();if(el.value.trim()===''&&bxMode==='a'){const a=g.act[ym];if(a){delete a[id];if(!Object.keys(a).length)delete g.act[ym]}}else bxSet(id,mv(el));bxCm()}
 function bxCm(){BC={};commit()}
 function bxIncSet(sid,el){const g=bxD(),ym=bxYM();(g.inc[ym]=g.inc[ym]||{})[sid]=Math.max(0,mv(el));bxCm()}
